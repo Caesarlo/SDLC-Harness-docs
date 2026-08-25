@@ -16,7 +16,7 @@ npx @caesarlo/sdlc-harness verify <feature-id>
 
 This is the only supported entry point for writing local `kind: "test"` evidence. It actually executes each automated verification and records the command, exit code, result, time, and current commit SHA. Failures are recorded too.
 
-Solo mode creates a temporary claim when needed and releases it afterward. Team mode requires a valid claim in advance. If a feature contains a manual verification, `verify` refuses to execute its description as a shell command.
+Solo mode creates a temporary claim when needed and releases it afterward. Team mode requires a valid claim in advance. If a feature mixes automated and manual verification items, `verify` skips the manual ones (it never executes a manual item's description as a shell command) and still records evidence for the automated ones — record the manual part separately with `evidence manual`. A feature that is fully manual has nothing for `verify` to do; it's a no-op, not a failure.
 
 ## Manual verification evidence
 

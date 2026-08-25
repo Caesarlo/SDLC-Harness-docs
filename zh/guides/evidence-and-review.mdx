@@ -16,7 +16,7 @@ npx @caesarlo/sdlc-harness verify <feature-id>
 
 这是本地写入 `kind: "test"` 证据的唯一受支持入口。它真实执行每条自动 verification，并记录命令、退出码、结果、时间和当前 commit SHA。失败也会记录。
 
-Solo 模式会在需要时临时 claim 并在结束后释放；Team 模式要求事先持有有效 claim。若功能包含 manual verification，`verify` 会拒绝把描述当作 shell 命令执行。
+Solo 模式会在需要时临时 claim 并在结束后释放；Team 模式要求事先持有有效 claim。若功能同时声明了 automated 和 manual 验证项，`verify` 会跳过 manual 项（永远不会把它的描述当作 shell 命令执行），并正常为 automated 项记录证据——manual 部分请单独用 `evidence manual` 记录。功能若全是 manual，`verify` 无事可做，是空操作而非失败。
 
 ## 手工验证证据
 

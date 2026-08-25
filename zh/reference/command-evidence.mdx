@@ -16,9 +16,13 @@ npx @caesarlo/sdlc-harness verify <feature-id>
 
 | 参数 | 类型 | 必填 | 默认值 | 说明 |
 | --- | --- | --- | --- | --- |
-| `<feature-id>` | string | 是 | — | 要验证的功能 ID。功能不能包含 `manual` 验证项。 |
+| `<feature-id>` | string | 是 | — | 要验证的功能 ID。同一功能里的 `manual` 验证项会被跳过、不会执行——请单独用 `evidence manual` 记录。 |
 
-Team 模式要求功能已有有效 claim。Solo 模式在必要时为 `defaultOwner` 建立 30 分钟临时 claim，并在命令结束时释放。任一验证命令失败时仍会记录证据，但命令返回非零。
+Team 模式要求功能已有有效 claim。Solo 模式在必要时为 `defaultOwner` 建立 30 分钟临时 claim，并在命令结束时释放。任一 *automated* 验证命令失败时仍会记录证据，但命令返回非零。若功能没有任何 automated 验证项（纯 manual），不算失败——`verify` 是空操作，会提示没有可执行的 automated 验证。
+
+<Note>
+  v0.3.1 之前，只要功能声明了任意 `manual` 验证项，即便同时有 automated 项，`verify` 也会整体拒绝执行——导致这类功能永远无法记录 automated 部分的证据。如果你还遇到这个问题，请升级版本。
+</Note>
 
 ## `evidence manual` {#manual}
 

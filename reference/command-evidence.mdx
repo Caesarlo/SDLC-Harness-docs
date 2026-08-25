@@ -16,9 +16,13 @@ npx @caesarlo/sdlc-harness verify <feature-id>
 
 | Argument | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `<feature-id>` | string | Yes | — | Feature ID to verify. The feature cannot contain `manual` verification items. |
+| `<feature-id>` | string | Yes | — | Feature ID to verify. `manual` verification items on the same feature are skipped, not executed — record those separately with `evidence manual`. |
 
-Team mode requires the feature to have an active claim. In Solo mode, the command creates a temporary 30-minute claim for `defaultOwner` when necessary and releases it when the command ends. If any verification command fails, evidence is still recorded, but the command exits nonzero.
+Team mode requires the feature to have an active claim. In Solo mode, the command creates a temporary 30-minute claim for `defaultOwner` when necessary and releases it when the command ends. If any *automated* verification command fails, evidence is still recorded, but the command exits nonzero. A feature with no automated verification items (fully manual) is not a failure — `verify` is a no-op and prints that there was nothing automated to run.
+
+<Note>
+  Before v0.3.1, `verify` refused to run at all on a feature that declared any `manual` verification item, even alongside automated ones — that made it impossible to ever record automated evidence for such a feature. Upgrade if you're still hitting that.
+</Note>
 
 ## `evidence manual` {#manual}
 
