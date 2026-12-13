@@ -1,0 +1,120 @@
+---
+title: "Multi-repository collaboration"
+description: "Coordinate dependencies, contracts, worktrees and joint acceptance with a local Hub."
+icon: "code-branch"
+---
+
+Use a Hub when a change spans independent Git repositories. For example, a client feature depends on a service change and both must agree on a contract. The Hub coordinates that dependency while each repository keeps its own features, evidence and release policy.
+
+For several people working in one repository, see [Team collaboration](/guides/team-collaboration). The examples below use SDLC Harness 0.4.1.
+
+```mermaid
+flowchart TB
+  A["Service · api:F-07"] -->|passing| B["Client · web:F-12"]
+  C["Shared contract"] --> D{"hub status"}
+  B --> D
+  D -->|Blocked| E["Resolve missing inputs or drift"]
+  D -->|Ready| F["hub verify"]
+  F --> G["Integration record"]
+  G --> H["hub check"]
+```
+
+## 1. Choose a common directory
+
+Start in the directory that contains the checkouts. It can be an ordinary folder. Each participating checkout needs a Git root and a commit. Initialize the Hub once. Subsequent commands search upwards for the nearest manifest.
+
+```text
+workspace/
+├── harness.hub.json
+├── client/
+├── service/
+│   └── contract.json
+├── shared/
+└── scripts/
+    └── integration.mjs
+```
+
+```bash
+npx --yes @caesarlo/sdlc-harness@0.4.1 hub init
+```
+
+Edit the generated `harness.hub.json`. Substitute your actual repository paths, feature IDs and integration script. The CLI does not create repositories, features or test scripts.
+
+```json
+{
+  "repos": {
+    "web": { "path": "client", "harnessMode": "full", "branch": "main" },
+    "api": { "path": "service", "harnessMode": "partial" },
+    "lib": { "path": "shared", "harnessMode": "external" }
+  },
+  "dependencies": { "web:F-12": ["api:F-07"] },
+  "contracts": [
+    { "id": "service-api", "repo": "api", "file": "contract.json", "expected": "" }
+  ],
+  "sharedConstraints": ["docs/adr/001.md"],
+  "commands": { "e2e": "node scripts/integration.mjs" }
+}
+```
+
+| Mode | State the Hub can read | Hub claim and workspace |
+| --- | --- | --- |
+| `full` | Requires `feature_list.json` and supports the local lifecycle | Yes |
+| `partial` | Reads available feature state, including archived IDs | No |
+| `external` | Uses Git revisions and contract files. Do not depend on a live feature ID here. | No |
+
+Shared paths stay inside the Hub directory. If a checkout lives elsewhere, map its registered alias to a local path. The following command is optional. Keep `.harness/hub.local.json` out of Git.
+
+```bash
+npx --yes @caesarlo/sdlc-harness@0.4.1 hub join web "/path/to/client"
+```
+
+## 2. Resolve dependencies and review contracts
+
+```bash
+npx --yes @caesarlo/sdlc-harness@0.4.1 hub status
+npx --yes @caesarlo/sdlc-harness@0.4.1 context --hub
+```
+
+The first status check deliberately reports `drift` because `expected` is empty. Review the producer file and consumer compatibility. Copy the approved SHA-256 from `contracts["service-api"]` into `expected` and rerun the check. A hash detects byte changes. It cannot establish compatibility.
+
+The dependency key is the consumer. Here `api:F-07` must be passing or archived before the Hub can claim `web:F-12`. Keep cross-repository edges in the Hub manifest. Direct child commands only check local dependencies. Use `hub status` in CI to enforce cross-repository checks.
+
+| Output | Action |
+| --- | --- |
+| `missing` | Check paths, commits, feature IDs and the selected mode. |
+| `blocked` | Complete the upstream feature or correct the dependency. Remove cycles. |
+| `drift` | Inspect the file and the approved hash. A missing file also triggers drift. |
+| `conflicts` | Coordinate active features with identical declared scope paths in the same repository. |
+| `sharedConstraints` | Review the listed references. These are advisory. |
+
+## 3. Claim work and recover after interruptions
+
+```bash
+npx --yes @caesarlo/sdlc-harness@0.4.1 hub claim alice web:F-12
+npx --yes @caesarlo/sdlc-harness@0.4.1 hub workspace alice web:F-12
+```
+
+Use the same owner for both calls. The second command creates an optional worktree from the configured branch. Continue verification, review and completion in the feature repository. For multiple IDs, each step runs in order. After a partial failure, check `.harness/operations.jsonl`, the lease and any existing worktrees. Resolve the cause and retry. Completed steps may remain in place. There is no distributed lock or automatic rollback.
+
+Before creating a worktree, check that the child repository ignores `.worktrees/`. If `hub status` succeeds but `hub check` reports a missing repository, look for unignored nested worktrees, submodules or symlinks that prevent fingerprinting.
+
+## 4. Verify the integration
+
+```bash
+npx --yes @caesarlo/sdlc-harness@0.4.1 hub status
+npx --yes @caesarlo/sdlc-harness@0.4.1 hub verify
+npx --yes @caesarlo/sdlc-harness@0.4.1 hub check
+```
+
+Run these commands from the Hub directory with all repositories available. Review `commands.e2e` before running it. The project script starts any required services and tests the selected checkouts. Confirm it targets the intended worktrees. A successful status alone does not prove that every feature is complete.
+
+The Hub records the result in `.harness/integration.json`. Use `hub check` to compare the last result with current repository versions, inputs, manifest and contracts. If stale, inspect the change and rerun joint verification. Keep `milestone verify` in each repository where required.
+
+## 5. Inspect the last snapshot offline
+
+```bash
+npx --yes @caesarlo/sdlc-harness@0.4.1 hub sync
+npx --yes @caesarlo/sdlc-harness@0.4.1 hub snapshot
+```
+
+Run `sync` while all repositories are present. It updates `.harness/hub-state.lock.json` without fetching or merging Git branches. A missing checkout preserves the previous snapshot. Offline output has `current: false` and cannot authorize acceptance.

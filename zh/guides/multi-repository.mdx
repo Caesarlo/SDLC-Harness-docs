@@ -1,0 +1,120 @@
+---
+title: "多仓协作"
+description: "用 Hub 管理跨仓依赖、共享契约、工作树和联合验收。"
+icon: "code-branch"
+---
+
+一次改动涉及多个独立 Git 仓库时，可以用 Hub 协调。例如，客户端功能依赖服务端变更，双方还需要使用同一份接口契约。Hub 负责检查跨仓依赖，各仓继续维护自己的功能、证据和发布策略。
+
+如果多人只在同一个仓库工作，参阅[团队协作](/zh/guides/team-collaboration)。下文使用 SDLC Harness 0.4.1。
+
+```mermaid
+flowchart TB
+  A["服务端 · api:F-07"] -->|passing| B["客户端 · web:F-12"]
+  C["共享契约"] --> D{"hub status"}
+  B --> D
+  D -->|阻塞| E["补齐仓库或处理契约变化"]
+  D -->|就绪| F["hub verify"]
+  F --> G["联合验收记录"]
+  G --> H["hub check"]
+```
+
+## 1. 选择公共目录
+
+从包含各仓库的公共目录开始。这个目录可以没有 Git，每个参与的子仓库都需要自己的 Git 根目录和至少一次提交。只在公共目录初始化一次，后续命令会向上查找最近的清单。
+
+```text
+workspace/
+├── harness.hub.json
+├── client/
+├── service/
+│   └── contract.json
+├── shared/
+└── scripts/
+    └── integration.mjs
+```
+
+```bash
+npx --yes @caesarlo/sdlc-harness@0.4.1 hub init
+```
+
+编辑生成的 `harness.hub.json`。将路径、功能 ID 和集成脚本换成项目中的实际值。CLI 不会自动创建业务仓库、功能或测试脚本。
+
+```json
+{
+  "repos": {
+    "web": { "path": "client", "harnessMode": "full", "branch": "main" },
+    "api": { "path": "service", "harnessMode": "partial" },
+    "lib": { "path": "shared", "harnessMode": "external" }
+  },
+  "dependencies": { "web:F-12": ["api:F-07"] },
+  "contracts": [
+    { "id": "service-api", "repo": "api", "file": "contract.json", "expected": "" }
+  ],
+  "sharedConstraints": ["docs/adr/001.md"],
+  "commands": { "e2e": "node scripts/integration.mjs" }
+}
+```
+
+| 模式 | Hub 可读取的内容 | 通过 Hub 认领和创建工作树 |
+| --- | --- | --- |
+| `full` | 要求存在 `feature_list.json`，支持仓库内的功能流程 | 支持 |
+| `partial` | 读取已有功能状态和归档 ID | 不支持 |
+| `external` | 使用 Git 版本和契约文件。不要依赖其中的活动功能 ID。 | 不支持 |
+
+共享清单中的路径必须位于 Hub 目录内。如果某个仓库放在别处，可以用下面的可选命令为已登记的别名覆盖本机路径。不要把 `.harness/hub.local.json` 提交到 Git。
+
+```bash
+npx --yes @caesarlo/sdlc-harness@0.4.1 hub join web "/path/to/client"
+```
+
+## 2. 处理依赖和契约变化
+
+```bash
+npx --yes @caesarlo/sdlc-harness@0.4.1 hub status
+npx --yes @caesarlo/sdlc-harness@0.4.1 context --hub
+```
+
+首次运行会报告 `drift`，因为示例中的 `expected` 留空。先审核服务端文件和客户端兼容性，确认后再把 `contracts["service-api"]` 返回的 SHA-256 填入 `expected` 并复查。哈希只能识别字节变化，接口是否兼容仍需测试。
+
+依赖表左边是消费方。示例中，只有 `api:F-07` 已通过或已归档，Hub 才允许认领 `web:F-12`。跨仓依赖写在 Hub 清单中。直接在子仓执行命令只检查本仓依赖，建议在 CI 中增加 `hub status`。
+
+| 输出 | 处理方式 |
+| --- | --- |
+| `missing` | 核对仓库路径、提交、功能 ID 和接入模式。 |
+| `blocked` | 完成上游功能或修正依赖。发现环路时先解除循环。 |
+| `drift` | 检查契约文件及已批准的哈希。文件缺失也会触发。 |
+| `conflicts` | 协调同仓中声明了相同文件范围的进行中功能。 |
+| `sharedConstraints` | 阅读列出的约束文档。该字段提供提示，不自动执行规则。 |
+
+## 3. 认领任务与中断恢复
+
+```bash
+npx --yes @caesarlo/sdlc-harness@0.4.1 hub claim alice web:F-12
+npx --yes @caesarlo/sdlc-harness@0.4.1 hub workspace alice web:F-12
+```
+
+两条命令使用相同的负责人。第二条按配置的分支创建可选工作树。功能验证、评审和完成仍在所属仓库执行。传入多个 ID 时会逐项执行。部分失败后，检查 `.harness/operations.jsonl`、租约和已有工作树，处理原因再重试。已完成步骤可能保留，跨仓操作没有分布式锁，也不会自动回滚。
+
+创建工作树前，请确认子仓的 `.gitignore` 已包含 `.worktrees/`。如果 `hub status` 正常，但 `hub check` 将仓库列为 `missing`，检查是否有未忽略的嵌套工作树、子模块或符号链接影响代码指纹。
+
+## 4. 联合验收
+
+```bash
+npx --yes @caesarlo/sdlc-harness@0.4.1 hub status
+npx --yes @caesarlo/sdlc-harness@0.4.1 hub verify
+npx --yes @caesarlo/sdlc-harness@0.4.1 hub check
+```
+
+在 Hub 目录中执行，确保各仓库均可访问。执行前审核 `commands.e2e`。项目脚本负责启动必要的服务并测试目标检出目录，要确认它使用的是预期工作树。状态检查通过不能证明所有功能已经完成。
+
+Hub 把联合验收记录写入 `.harness/integration.json`。用 `hub check` 比较当前仓库版本、代码输入、清单与契约。结果过期时，先检查变化，再重跑联合验收。各子仓仍需按自己的策略执行 `milestone verify`。
+
+## 5. 离线查看最近快照
+
+```bash
+npx --yes @caesarlo/sdlc-harness@0.4.1 hub sync
+npx --yes @caesarlo/sdlc-harness@0.4.1 hub snapshot
+```
+
+各仓库齐全时执行 `sync`。它更新 `.harness/hub-state.lock.json`，不会拉取或合并 Git 分支。缺仓时保留上一次快照。离线输出带有 `current: false`，不能用于批准验收。

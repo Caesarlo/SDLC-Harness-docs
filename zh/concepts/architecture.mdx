@@ -151,3 +151,5 @@ flowchart TB
 ```
 
 在 Hub 中用 `alias:F-001` 引用功能。`hub claim` 和 `hub workspace` 按仓执行，步骤记录在 `.harness/operations.jsonl`。部分失败时先检查记录，再重试未完成步骤。直接调用子仓 CLI 只检查本仓依赖。
+
+完整配置与操作示例见[多仓协作](/zh/guides/multi-repository)。

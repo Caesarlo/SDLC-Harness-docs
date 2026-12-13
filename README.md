@@ -4,6 +4,8 @@
 
 [完整架构与流程图](zh/concepts/architecture.mdx) · [Architecture and workflow](concepts/architecture.mdx)
 
+[多仓协作](zh/guides/multi-repository.mdx) · [Multi-repository collaboration](guides/multi-repository.mdx)
+
 ## 分级验证试点
 
 [简体中文指南](zh/guides/progressive-verification.mdx) · [English guide](guides/progressive-verification.mdx)

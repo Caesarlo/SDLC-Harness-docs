@@ -84,3 +84,5 @@ npx @caesarlo/sdlc-harness@0.4.0 session close
 ## 检查跨仓协作
 
 如果需要多仓试点，在公共目录执行 `hub init`，在 `harness.hub.json` 里登记仓库别名。各仓的 `harnessMode` 可设为 `full`、`partial` 或 `external`。先查看 `context --hub`，确认 `commands.e2e` 可信后执行 `hub verify`。离线的 `hub snapshot` 只代表历史状态。
+
+完整配置与操作示例见[多仓协作](/zh/guides/multi-repository)。
