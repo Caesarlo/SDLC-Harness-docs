@@ -22,6 +22,7 @@
               "concepts/why-sdlc-harness",
               "quickstart",
               "concepts/how-it-works",
+              "concepts/architecture",
               "getting-started/generated-files",
               "getting-started/agent-onboarding"
             ]
@@ -79,6 +80,7 @@
               "zh/concepts/why-sdlc-harness",
               "zh/quickstart",
               "zh/concepts/how-it-works",
+              "zh/concepts/architecture",
               "zh/getting-started/generated-files",
               "zh/getting-started/agent-onboarding"
             ]

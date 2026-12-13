@@ -4,6 +4,8 @@ description: "Understand the repository source of truth, feature state machine, 
 icon: "diagram-project"
 ---
 
+[Architecture and workflow diagrams](/concepts/architecture)
+
 ## The repository is the single source of truth
 
 SDLC Harness does not depend on an external project management service. The protocol, plans, execution state, and evidence all enter Git history with the code.
@@ -58,23 +60,27 @@ flowchart LR
 - `feature complete` atomically checks the completion conditions for one feature.
 - `validate` audits repository-wide structure, dependencies, stages, evidence, and traceability.
 
-## Nine-stage workflow
+## Nine stages and the feedback loop
 
-The workflow does not mechanically start at stage 1 every time. Feature decomposition, agile implementation, and self-acceptance form the core loop. Requirements, architecture, user stories, and milestones enter based on risk and scope. Project configuration determines whether deployment and observability apply.
+Start at the stage that fits the change. Repeat implementation and review for each feature. Run acceptance when all features in the milestone pass. Deployment and feedback follow project policy.
 
 ```mermaid
 flowchart TB
-  A["1 Requirements"] -.As needed.-> D["4 Feature decomposition"]
-  B["2 Architecture / ADR"] -.As needed.-> D
-  C["3 User stories"] -.As needed.-> D
-  E["5 Milestones"] -.As needed.-> D
-  D --> F["6 Agile development / TDD"]
-  F --> G["7 Self-acceptance"]
-  G --> H["8 Deployment"]
-  H --> I["9 Observability and feedback"]
-  I -.New feedback.-> A
+  A["1 · Requirements"] -.-> D["4 · Feature Breakdown"]
+  B["2 · Architecture and ADRs"] -.-> D
+  C["3 · User Stories"] -.-> D
+  D -.-> E["5 · Milestone Planning"]
+  D --> F["6 · Agile Development / TDD"]
+  E --> F
+  F --> G{"All features passing?"}
+  G -->|No| F
+  G -->|Yes| H["7 · Self-Acceptance"]
+  H -->|Failed| Fix["Track and fix regression"]
+  Fix --> F
+  H -.->|Accepted| I["8 · Deployment"]
+  I -.-> J["9 · Observability and feedback"]
+  J -.-> A
 ```
-
 `deploymentMode` and `observabilityMode` let libraries, CLIs, and internal scripts without deployment targets or runtime audiences skip stages that do not apply.
 
 ## Atomic writes and concurrency

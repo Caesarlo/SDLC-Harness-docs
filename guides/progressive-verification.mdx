@@ -8,6 +8,8 @@ icon: "stopwatch"
   This workflow requires SDLC Harness 0.4.0. Check your CLI with `npx @caesarlo/sdlc-harness@0.4.0 context --help` before migrating.
 </Note>
 
+[Architecture and workflow diagrams](/concepts/architecture)
+
 ## Measure one feature first
 
 Pick a feature with a focused automated command and a separate project-wide check. Keep manual checks. Confirm that the focused tests cover the behavior and that the full check is configured under `commands.verify`. Use a disposable copy for timed runs because `verify` writes evidence. In team mode, use a valid claim in that copy.
@@ -53,15 +55,31 @@ A fast session runs configured `smoke` and `health` checks only. With both unset
 
 After recording [manual checks and independent review](/guides/evidence-and-review), complete the feature. Once all features pass, run `milestone verify M1` before archiving. A failed project check still blocks acceptance. `validate` audits repository state. `provider github check` inspects GitHub governance. Neither executes product tests.
 
-## Pilot measurements
+## Anonymized benchmark
 
-In an isolated frontend checkout with 182 features, we measured a graph node selection task using the `o200k_base` tokenizer. The `status` output took 17,208 tokens. The `context` output took 478, and `feature show --with-refs` added 796 for a total of 1,274 tokens.
+Both groups used the same code and dependencies with evidence reuse disabled. Across three runs per group, the median wait for focused feedback fell by **58.9 seconds**.
 
-Reading both instruction files, validation output, status, progress history, migration index and the feature reference in full took 205,870 tokens. The two revised instruction files plus the two focused queries took 5,597 tokens, a 97.3% reduction in this input example. This excludes the full feature list, model responses and cache discounts. It does not measure billing.
+| Metric | Original workflow | Focused workflow | Reduction |
+| --- | ---: | ---: | ---: |
+| Median feature verification time | 70.95 s | 12.03 s | **83.0%** |
+| Status query (`status` → `context`) | 17,208 tokens | 478 tokens | **97.2%** |
+| Sample session startup input | 205,870 tokens | 5,597 tokens | **97.3%** |
 
-Focused verification took 11.28 / 12.03 / 12.66 seconds, with a median of **12.03 seconds**. Each run covered six files with 50 tests passing and one skipped. Evidence reuse was off. The original command pair (focused tests plus the project check) took 94.38 / 70.95 / 32.84 seconds across the initial run and two explicit full retries, with a median of 70.95 seconds. All three stopped at the Nginx route check. The wait for focused feedback fell by 83.0%. Full acceptance speed remains unknown. A separate full suite run was stopped after 624.64 seconds without completing.
+### Timing by run
 
-Measure the same checkout with the same dependency versions and no evidence reuse. Record exit codes, test counts, wall time and the first failed stage. Keep test-suite timing separate from lint, build and environment setup. A failed command that stopped early cannot establish the duration of a successful full run.
+| Run within group | Original commands | Focused verification |
+| --- | ---: | ---: |
+| First | 94.38 s | 11.28 s |
+| Second | 70.95 s | 12.03 s |
+| Third | 32.84 s | 12.66 s |
+
+Each focused run covered **6 test files with 50 tests passing and 1 skipped**. Timing spans CLI launch to exit and excludes dependency installation and manual checks. The columns show run order within each group. The runs were unpaired.
+
+**Interpreting the results**
+
+The original workflow continued into project checks after the focused tests. Each run failed before the full test suite began. The 83.0% reduction measures the wait for local feedback in this sample. Full acceptance still requires passing project checks. Its successful runtime remains unknown.
+
+Input counts use `o200k_base`. The startup sample compares reading the full history and index with loading a summary and feature details on demand. The two queries `context` and `feature show --with-refs` used 1,274 tokens combined. Actual costs depend on what you read, cache usage and model output.
 
 ## Check another repository
 
