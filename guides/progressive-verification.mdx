@@ -1,0 +1,68 @@
+---
+title: "Pilot focused verification"
+description: "Measure context size and test time while retaining the project-wide acceptance gate."
+icon: "stopwatch"
+---
+
+<Note>
+  This workflow requires SDLC Harness 0.4.0. Check your CLI with `npx @caesarlo/sdlc-harness@0.4.0 context --help` before migrating.
+</Note>
+
+## Measure one feature first
+
+Pick a feature with a focused automated command and a separate project-wide check. Keep manual checks. Confirm that the focused tests cover the behavior and that the full check is configured under `commands.verify`. Use a disposable copy for timed runs because `verify` writes evidence. In team mode, use a valid claim in that copy.
+
+```bash
+npx @caesarlo/sdlc-harness@0.4.0 doctor
+npx @caesarlo/sdlc-harness@0.4.0 upgrade --dry-run --features F-001
+npx @caesarlo/sdlc-harness@0.4.0 verify F-001 --plan
+```
+
+Review the suggested IDs and files. A text match cannot establish test coverage. Inspect any custom instructions that reinstall dependencies, run a whole build on startup, or require reading the full history. Record the original state before applying any changes.
+
+## Migrate deliberately
+
+```bash
+npx @caesarlo/sdlc-harness@0.4.0 upgrade --apply --features F-001
+npx @caesarlo/sdlc-harness@0.4.0 validate
+npx @caesarlo/sdlc-harness@0.4.0 verify F-001 --plan
+```
+
+The policy changes **session defaults and milestone acceptance for the repository**. Only the selected feature receives the `full` tier on its matching automated command. The CLI refuses a selected feature without another local automated check. Keep compound commands under explicit review. Configure every local runner, Git hook and CI job that checks the new evidence to use a compatible build before completing the feature.
+
+| Field | What to check |
+| --- | --- |
+| `required` | Run the focused tests and record manual checks separately. |
+| `deferred` | Run these commands at milestone acceptance. |
+| `reason` | Inspect high risk, changed trigger paths or a requested full run. |
+| `reuse` | Reuse also requires a cacheable check, matching inputs and an explicit environment key. |
+
+## Resume and verify
+
+```bash
+npx @caesarlo/sdlc-harness@0.4.0 context --limit 3
+npx @caesarlo/sdlc-harness@0.4.0 feature show F-001 --with-refs
+npx @caesarlo/sdlc-harness@0.4.0 docs show "docs/product/requirements.md#FR-1"
+npx @caesarlo/sdlc-harness@0.4.0 verify F-001
+npx @caesarlo/sdlc-harness@0.4.0 session close
+```
+
+Use `context` to select work. It audits state without writing the validation snapshot. Expand references when the output is truncated. The budget estimates size from UTF-8 bytes. Measure actual input with the tokenizer for your model.
+
+A fast session runs configured `smoke` and `health` checks only. With both unset, no project tests run at close. Install dependencies when needed with `env check --profile bootstrap`. For an explicit full environment run, use `session close --full`. For high-risk changes, inspect `verify F-001 --full --plan`.
+
+After recording [manual checks and independent review](/guides/evidence-and-review), complete the feature. Once all features pass, run `milestone verify M1` before archiving. A failed project check still blocks acceptance. `validate` audits repository state. `provider github check` inspects GitHub governance. Neither executes product tests.
+
+## Pilot measurements
+
+In an isolated frontend checkout with 182 features, we measured a graph node selection task using the `o200k_base` tokenizer. The `status` output took 17,208 tokens. The `context` output took 478, and `feature show --with-refs` added 796 for a total of 1,274 tokens.
+
+Reading both instruction files, validation output, status, progress history, migration index and the feature reference in full took 205,870 tokens. The two revised instruction files plus the two focused queries took 5,597 tokens, a 97.3% reduction in this input example. This excludes the full feature list, model responses and cache discounts. It does not measure billing.
+
+Focused verification took 11.28 / 12.03 / 12.66 seconds, with a median of **12.03 seconds**. Each run covered six files with 50 tests passing and one skipped. Evidence reuse was off. The original command pair (focused tests plus the project check) took 94.38 / 70.95 / 32.84 seconds across the initial run and two explicit full retries, with a median of 70.95 seconds. All three stopped at the Nginx route check. The wait for focused feedback fell by 83.0%. Full acceptance speed remains unknown. A separate full suite run was stopped after 624.64 seconds without completing.
+
+Measure the same checkout with the same dependency versions and no evidence reuse. Record exit codes, test counts, wall time and the first failed stage. Keep test-suite timing separate from lint, build and environment setup. A failed command that stopped early cannot establish the duration of a successful full run.
+
+## Check another repository
+
+For an optional multi-repository pilot, use `hub init` in the common directory and register aliases in `harness.hub.json`. Set each repository's `harnessMode` to `full`, `partial` or `external`. Inspect `context --hub` before running `hub verify` with a trusted `commands.e2e`. An offline `hub snapshot` records past observations only.

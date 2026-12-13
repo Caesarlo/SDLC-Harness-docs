@@ -2,6 +2,12 @@
 
 这是 [SDLC Harness](https://github.com/Caesarlo/sdlc-harness) 的双语用户文档仓库，面向使用该工具的开发者和编码 Agent 用户。站点使用 Mintlify 和 MDX，默认语言为英文，简体中文页面位于 `/zh/` 路径下。
 
+## 分级验证试点
+
+[简体中文指南](zh/guides/progressive-verification.mdx) · [English guide](guides/progressive-verification.mdx)
+
+试点页使用 0.4.0，提供迁移预览、定向测试、里程碑验收以及 Token 和耗时的对照口径。已发布版本的命令以对应版本的帮助信息为准。
+
 ## 内容范围
 
 - 快速接入、生成文件和 Agent onboarding。

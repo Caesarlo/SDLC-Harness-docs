@@ -30,6 +30,7 @@
             "group": "Guides",
             "pages": [
               "guides/daily-workflow",
+              "guides/progressive-verification",
               "guides/feature-lifecycle",
               "guides/evidence-and-review",
               "guides/traceability",
@@ -86,6 +87,7 @@
             "group": "使用指南",
             "pages": [
               "zh/guides/daily-workflow",
+              "zh/guides/progressive-verification",
               "zh/guides/feature-lifecycle",
               "zh/guides/evidence-and-review",
               "zh/guides/traceability",

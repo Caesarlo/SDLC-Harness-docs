@@ -1,0 +1,68 @@
+---
+title: "试点分级验证"
+description: "用一个功能测量上下文和测试耗时，保留项目级验收。"
+icon: "stopwatch"
+---
+
+<Note>
+  此流程要求 SDLC Harness 0.4.0。运行前用 `npx @caesarlo/sdlc-harness@0.4.0 context --help` 检查 CLI 版本。
+</Note>
+
+## 先选一个功能测量
+
+选择同时声明了定向自动测试和独立全量检查的功能。核对定向测试是否覆盖验收行为，确认 `commands.verify` 保存了项目级命令，并保留手工检查。`verify` 会写入证据，建议在隔离副本里计时。团队模式下先在副本中取得有效的 claim。
+
+```bash
+npx @caesarlo/sdlc-harness@0.4.0 doctor
+npx @caesarlo/sdlc-harness@0.4.0 upgrade --dry-run --features F-001
+npx @caesarlo/sdlc-harness@0.4.0 verify F-001 --plan
+```
+
+检查建议迁移的 ID 和文件。命令文字相同只能说明它是候选项，具体覆盖范围还需要你核对。检查自定义指令里是否要求每次重装依赖、启动时全量构建或完整读取历史。应用前保存原始配置和状态。
+
+## 明确迁移范围
+
+```bash
+npx @caesarlo/sdlc-harness@0.4.0 upgrade --apply --features F-001
+npx @caesarlo/sdlc-harness@0.4.0 validate
+npx @caesarlo/sdlc-harness@0.4.0 verify F-001 --plan
+```
+
+**会话默认策略和里程碑验收要求对整个仓库生效。** 只有所选功能中完全匹配的自动命令会加上 `full` 标记。缺少其他局部自动检查时，CLI 会拒绝迁移该功能。单独核对复合命令。完成功能前，确保本地执行器、Git 钩子和 CI 都能识别新版证据。
+
+| 字段 | 你需要核对的内容 |
+| --- | --- |
+| `required` | 执行定向测试，单独记录手工检查。 |
+| `deferred` | 在里程碑验收时运行这些命令。 |
+| `reason` | 查看是否因高风险、敏感路径或主动要求而升级。 |
+| `reuse` | 复用还要求单项允许缓存、输入一致、环境键已设置。 |
+
+## 恢复工作与验证
+
+```bash
+npx @caesarlo/sdlc-harness@0.4.0 context --limit 3
+npx @caesarlo/sdlc-harness@0.4.0 feature show F-001 --with-refs
+npx @caesarlo/sdlc-harness@0.4.0 docs show "docs/product/requirements.md#FR-1"
+npx @caesarlo/sdlc-harness@0.4.0 verify F-001
+npx @caesarlo/sdlc-harness@0.4.0 session close
+```
+
+用 `context` 选择任务。它以只读方式审核状态，不更新审核快照。遇到截断时，按需展开引用。输出预算按 UTF-8 字节估算，实际输入请用模型对应的分词器计算。
+
+快速会话只运行已配置的 `smoke` 和 `health`。两项都为空时，收尾不会执行项目测试。需要安装依赖时运行 `env check --profile bootstrap`。要在收尾时跑完整环境检查，使用 `session close --full`。涉及高风险改动时，用 `verify F-001 --full --plan` 查看扩大后的范围。
+
+完成[手工检查和独立评审](/zh/guides/evidence-and-review)后再完成功能。所有功能通过后，先运行 `milestone verify M1` 再归档。项目级检查失败仍会阻止验收。`validate` 审核仓库状态，`provider github check` 检查 GitHub 治理配置，两者都不会执行产品测试。
+
+## 试点测量结果
+
+在一个前端项目的隔离副本中，选取知识图谱节点选择功能。相同的 182 项功能状态用 `o200k_base` 分词，`status` 输出 17,208 Tokens，`context` 输出 478 Tokens。加上 `feature show --with-refs` 的 796 Tokens，两步合计 1,274 Tokens。
+
+按旧指令完整读取两份 Agent 说明、审核结果、状态、进度历史、迁移索引和功能引用，共 205,870 Tokens。新指令读取更新后的两份说明、摘要和功能详情，共 5,597 Tokens。这个输入示例节省 97.3%。它没有计入完整功能清单、模型回复或缓存折扣，不代表账单降幅。
+
+定向验证用时 11.28 / 12.03 / 12.66 秒，中位数 **12.03 秒**。每轮 6 个文件、50 项通过、1 项跳过，未复用证据。原命令组合（定向测试加项目全量检查）首次运行及两次显式全量复测用时 94.38 / 70.95 / 32.84 秒，中位数 70.95 秒。三次均在 Nginx 路由检查处失败。定向结果的等待时间缩短 83.0%，尚不能据此推算完整验收的提速。独立运行的全量测试套件在 624.64 秒时停止，未得到完成时间。
+
+在相同代码、相同依赖和关闭证据复用的条件下记录退出码、测试数、实际耗时及首个失败步骤。把测试套件用时与静态检查、构建、环境准备分开记录。中途失败的命令不能代表完整成功运行的耗时。
+
+## 检查跨仓协作
+
+如果需要多仓试点，在公共目录执行 `hub init`，在 `harness.hub.json` 里登记仓库别名。各仓的 `harnessMode` 可设为 `full`、`partial` 或 `external`。先查看 `context --hub`，确认 `commands.e2e` 可信后执行 `hub verify`。离线的 `hub snapshot` 只代表历史状态。
