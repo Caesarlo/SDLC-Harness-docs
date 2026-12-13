@@ -11,7 +11,7 @@ A claim ensures that a feature has only one responsible party while its lease is
 Claim a specific feature.
 
 ```bash
-npx @caesarlo/sdlc-harness claim <feature-id> \
+npx @caesarlo/sdlc-harness@latest claim <feature-id> \
   [--owner <name>] [--actor <id>] [--ttl <minutes>]
 ```
 
@@ -29,7 +29,7 @@ The command fails if an unexpired claim already exists. Claiming a `not_started`
 Automatically select a claimable feature.
 
 ```bash
-npx @caesarlo/sdlc-harness claim --next \
+npx @caesarlo/sdlc-harness@latest claim --next \
   [--owner <name>] [--actor <id>] [--ttl <minutes>]
 ```
 
@@ -40,7 +40,7 @@ npx @caesarlo/sdlc-harness claim --next \
 Recalculate an existing claim's lease expiration from the current time.
 
 ```bash
-npx @caesarlo/sdlc-harness claim renew <feature-id> \
+npx @caesarlo/sdlc-harness@latest claim renew <feature-id> \
   [--owner <name>] [--ttl <minutes>]
 ```
 
@@ -51,7 +51,7 @@ The feature must already have a claim. An explicit owner must match the current 
 Take over an expired claim.
 
 ```bash
-npx @caesarlo/sdlc-harness claim <feature-id> --takeover-expired \
+npx @caesarlo/sdlc-harness@latest claim <feature-id> --takeover-expired \
   [--owner <name>] [--actor <id>] [--ttl <minutes>]
 ```
 
@@ -62,7 +62,7 @@ The feature must have a claim whose lease has expired. The command preserves the
 Claim a feature, commit the claim change, and push it to the remote.
 
 ```bash
-npx @caesarlo/sdlc-harness claim <feature-id> --push \
+npx @caesarlo/sdlc-harness@latest claim <feature-id> --push \
   [--owner <name>] [--actor <id>] [--ttl <minutes>] \
   [--remote <name>] [--branch <branch>]
 ```
@@ -79,7 +79,7 @@ If the feature was claimed on the remote first, the command synchronizes the rem
 Release a claim.
 
 ```bash
-npx @caesarlo/sdlc-harness release <feature-id> [--owner <name>]
+npx @caesarlo/sdlc-harness@latest release <feature-id> [--owner <name>]
 ```
 
 | Argument | Type | Required | Default | Description |

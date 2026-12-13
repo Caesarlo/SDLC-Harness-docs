@@ -24,7 +24,7 @@ Team mode does not implicitly claim or release features. Before subsequent write
 - Multiple Agent sessions can share the same `owner` and use distinct `actor` IDs, but each feature can have only one claim.
 
 ```bash
-npx @caesarlo/sdlc-harness claim M1-AUTH-001 \
+npx @caesarlo/sdlc-harness@latest claim M1-AUTH-001 \
   --owner alice --actor codex-1 --ttl 120
 ```
 
@@ -35,7 +35,7 @@ npx @caesarlo/sdlc-harness claim M1-AUTH-001 \
 Renew long-running work before its lease expires:
 
 ```bash
-npx @caesarlo/sdlc-harness claim renew M1-AUTH-001 --owner alice --ttl 120
+npx @caesarlo/sdlc-harness@latest claim renew M1-AUTH-001 --owner alice --ttl 120
 ```
 
 [See the `claim renew` options →](/reference/command-claim#renew)
@@ -43,7 +43,7 @@ npx @caesarlo/sdlc-harness claim renew M1-AUTH-001 --owner alice --ttl 120
 A takeover is allowed only after the lease expires:
 
 ```bash
-npx @caesarlo/sdlc-harness claim M1-AUTH-001 \
+npx @caesarlo/sdlc-harness@latest claim M1-AUTH-001 \
   --takeover-expired --owner bob --actor claude-2
 ```
 
@@ -58,7 +58,7 @@ The takeover preserves the previous `owner` information for auditing. An active 
 ## Claim the next feature
 
 ```bash
-npx @caesarlo/sdlc-harness claim --next --owner alice
+npx @caesarlo/sdlc-harness@latest claim --next --owner alice
 ```
 
 [See the `claim --next` options →](/reference/command-claim#next)
@@ -68,7 +68,7 @@ The command selects only a `not_started` feature with no valid claim and with al
 ## Cross-machine synchronization
 
 ```bash
-npx @caesarlo/sdlc-harness claim M1-AUTH-001 --owner alice --push
+npx @caesarlo/sdlc-harness@latest claim M1-AUTH-001 --owner alice --push
 ```
 
 [See the `claim --push` options →](/reference/command-claim#push)
@@ -78,8 +78,8 @@ npx @caesarlo/sdlc-harness claim M1-AUTH-001 --owner alice --push
 ## Independent workspaces
 
 ```bash
-npx @caesarlo/sdlc-harness workspace create M1-AUTH-001 --base main
-npx @caesarlo/sdlc-harness workspace status
+npx @caesarlo/sdlc-harness@latest workspace create M1-AUTH-001 --base main
+npx @caesarlo/sdlc-harness@latest workspace status
 ```
 
 Options: [Create a workspace](/reference/command-workspace#create) · [View workspaces](/reference/command-workspace#status)
@@ -89,8 +89,8 @@ The workspace is located at `.worktrees/<feature-id>`, and its branch is `featur
 Remove it after completing and pushing the work:
 
 ```bash
-npx @caesarlo/sdlc-harness workspace remove M1-AUTH-001
-npx @caesarlo/sdlc-harness workspace prune
+npx @caesarlo/sdlc-harness@latest workspace remove M1-AUTH-001
+npx @caesarlo/sdlc-harness@latest workspace prune
 ```
 
 Options: [Remove a workspace](/reference/command-workspace#remove) · [Prune workspaces](/reference/command-workspace#prune)

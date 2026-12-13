@@ -68,7 +68,7 @@ npx mint dev
 - 每个 `.mdx` 页面包含 YAML frontmatter。
 - 英文页面作为默认版本放在根目录，简体中文译文放在 `zh/` 的对应路径。
 - 新增或修改页面时，保持英文和简体中文内容及导航结构同步。
-- 示例优先使用可直接执行的 `npx @caesarlo/sdlc-harness ...`。
+- 示例优先使用可直接执行的 `npx @caesarlo/sdlc-harness@latest ...`。
 - 明确区分 `verify`、`validate`、`feature complete` 和 `provider github check`。
 - 只记录当前 CLI 和仓库模板已经支持的用户行为。
 - 新增、重命名或移动页面时同步更新 `docs.json`。

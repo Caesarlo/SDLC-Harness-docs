@@ -10,7 +10,7 @@ Confirm that Node.js is at least version 22:
 
 ```bash
 node --version
-npx @caesarlo/sdlc-harness --help
+npx @caesarlo/sdlc-harness@latest --help
 ```
 
 Running `sdlc-harness` directly requires the CLI to be installed. Otherwise, use the full npx package name.
@@ -30,7 +30,7 @@ The repository already had `AGENTS.md`, so adopt wrote `AGENTS.sdlc-harness.md`.
 ## A feature cannot be started or claimed
 
 ```bash
-npx @caesarlo/sdlc-harness status
+npx @caesarlo/sdlc-harness@latest status
 ```
 
 [View the `status` command →](/reference/command-repository#status)
@@ -42,7 +42,7 @@ Check whether the feature is `not_started`, all dependencies are `passing`, an a
 The original owner can renew it. Another owner can only take over an expired claim explicitly:
 
 ```bash
-npx @caesarlo/sdlc-harness claim <feature-id> --takeover-expired --owner bob
+npx @caesarlo/sdlc-harness@latest claim <feature-id> --takeover-expired --owner bob
 ```
 
 [View expired takeover arguments →](/reference/command-claim#takeover-expired)
@@ -54,8 +54,8 @@ An active claim cannot be taken over. If the original work is still in progress,
 Team mode does not claim automatically:
 
 ```bash
-npx @caesarlo/sdlc-harness claim <feature-id> --owner alice
-npx @caesarlo/sdlc-harness verify <feature-id>
+npx @caesarlo/sdlc-harness@latest claim <feature-id> --owner alice
+npx @caesarlo/sdlc-harness@latest verify <feature-id>
 ```
 
 Argument reference: [Claim a feature](/reference/command-claim#claim) · [Run verification](/reference/command-evidence#verify)
@@ -67,7 +67,7 @@ Solo mode also refuses to compete with another owner's active claim.
 `verify` does not treat a manual description as a shell command. Use:
 
 ```bash
-npx @caesarlo/sdlc-harness evidence manual <feature-id> \
+npx @caesarlo/sdlc-harness@latest evidence manual <feature-id> \
   --verification 1 --result passed --notes "Actual environment and observed result"
 ```
 
@@ -92,7 +92,7 @@ Do not directly change an old feature from `passing` to another status. Create a
 ## `[stage-gate]` or `[traceability]` fails
 
 ```bash
-npx @caesarlo/sdlc-harness traceability
+npx @caesarlo/sdlc-harness@latest traceability
 ```
 
 [View the `traceability` command →](/reference/command-repository#traceability)
@@ -110,7 +110,7 @@ Also check the complete requirement, story, AC, feature, and verification chain.
 Approval is bound to a content hash. After the file changes, confirm the new content and run:
 
 ```bash
-npx @caesarlo/sdlc-harness evidence approval <artifact> \
+npx @caesarlo/sdlc-harness@latest evidence approval <artifact> \
   --actor <id> --summary <text>
 ```
 
@@ -131,7 +131,7 @@ Confirm that the run ID belongs to the target repository, has completed, and has
 ## `env check` fails
 
 ```bash
-npx @caesarlo/sdlc-harness env
+npx @caesarlo/sdlc-harness@latest env
 ```
 
 [View the `env` command →](/reference/command-environment#env)

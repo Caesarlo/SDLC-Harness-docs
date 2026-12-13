@@ -9,7 +9,7 @@ Workspaces use Git worktrees to create an isolated directory and a `feature/<fea
 ## `workspace create` {#create}
 
 ```bash
-npx @caesarlo/sdlc-harness workspace create <feature-id> [--base <branch>]
+npx @caesarlo/sdlc-harness@latest workspace create <feature-id> [--base <branch>]
 ```
 
 | Argument | Type | Required | Default | Description |
@@ -22,7 +22,7 @@ On success, the command creates `.worktrees/<feature-id>` and the `feature/<feat
 ## `workspace status` {#status}
 
 ```bash
-npx @caesarlo/sdlc-harness workspace status
+npx @caesarlo/sdlc-harness@latest workspace status
 ```
 
 This command has no arguments. It outputs JSON containing each registered workspace's path, branch, base commit, whether the claim is active, and whether the directory still exists. It does not modify the repository.
@@ -30,7 +30,7 @@ This command has no arguments. It outputs JSON containing each registered worksp
 ## `workspace remove` {#remove}
 
 ```bash
-npx @caesarlo/sdlc-harness workspace remove <feature-id> [--force]
+npx @caesarlo/sdlc-harness@latest workspace remove <feature-id> [--force]
 ```
 
 | Argument | Type | Required | Default | Description |
@@ -43,7 +43,7 @@ By default, the command protects uncommitted and unpushed work. On success, it r
 ## `workspace prune` {#prune}
 
 ```bash
-npx @caesarlo/sdlc-harness workspace prune [--force]
+npx @caesarlo/sdlc-harness@latest workspace prune [--force]
 ```
 
 The command considers only workspaces whose claims have been released or expired. It always skips workspaces with active claims. By default, it also skips directories with uncommitted or unpushed work. `--force` removes those directories as well.

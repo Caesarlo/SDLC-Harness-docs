@@ -13,7 +13,7 @@ icon: "laptop-code"
 List the environment commands configured in `harness.config.json.commands`.
 
 ```bash
-npx @caesarlo/sdlc-harness env
+npx @caesarlo/sdlc-harness@latest env
 ```
 
 This command has no arguments and does not execute the listed commands.
@@ -23,7 +23,7 @@ This command has no arguments and does not execute the listed commands.
 Run the configured environment checks in sequence.
 
 ```bash
-npx @caesarlo/sdlc-harness env check
+npx @caesarlo/sdlc-harness@latest env check
 ```
 
 This command has no arguments. The fixed execution order is `bootstrap`, `verify`, `e2e`, then `health`. It runs only configured entries and stops after the first failure. It returns `0` if all checks pass or none are configured, and returns nonzero if any command fails.
@@ -35,7 +35,7 @@ Here, `commands.verify` is a project-level environment check, not a feature's `s
 Summarize repository health at the end of a session.
 
 ```bash
-npx @caesarlo/sdlc-harness session close
+npx @caesarlo/sdlc-harness@latest session close
 ```
 
 This command has no arguments. It runs `validate` and the environment checks, then summarizes the Git worktree, current commit, feature counts, and next steps. It exits nonzero if any component check fails.

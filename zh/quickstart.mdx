@@ -10,7 +10,7 @@ icon: "rocket"
 - 在目标项目的仓库根目录运行命令。
 - 如需 GitHub 治理检查或 CI 证据导入，安装并登录 GitHub CLI `gh`。
 
-本文使用无需预安装的完整写法：`npx @caesarlo/sdlc-harness`。如果已全局安装，可以改用 `sdlc-harness`。
+本文使用无需预安装的完整写法：`npx @caesarlo/sdlc-harness@latest`。如果已全局安装，可以改用 `sdlc-harness`。
 
 ## 1. 接入仓库
 
@@ -18,7 +18,7 @@ icon: "rocket"
   <Tab title="已有仓库">
     ```bash
     cd your-project
-    npx @caesarlo/sdlc-harness adopt
+    npx @caesarlo/sdlc-harness@latest adopt
     ```
 
     [查看 `adopt` 命令说明 →](/zh/reference/command-repository#adopt)
@@ -29,7 +29,7 @@ icon: "rocket"
     ```bash
     mkdir your-project
     cd your-project
-    npx @caesarlo/sdlc-harness init
+    npx @caesarlo/sdlc-harness@latest init
     ```
 
     [查看 `init` 参数说明 →](/zh/reference/command-repository#init)
@@ -51,8 +51,8 @@ git config core.hooksPath .githooks
 ## 3. 建立基线
 
 ```bash
-npx @caesarlo/sdlc-harness validate
-npx @caesarlo/sdlc-harness status
+npx @caesarlo/sdlc-harness@latest validate
+npx @caesarlo/sdlc-harness@latest status
 ```
 
 参数说明：[运行仓库审核](/zh/reference/command-repository#validate) · [读取状态 JSON](/zh/reference/command-repository#status)
@@ -77,14 +77,14 @@ npx @caesarlo/sdlc-harness status
     优先从 `status` 的 `readyFeatures` 选择。需要新功能时可以交互创建：
 
     ```bash
-    npx @caesarlo/sdlc-harness new-feature
+    npx @caesarlo/sdlc-harness@latest new-feature
     ```
 
     [查看 `new-feature` 参数说明 →](/zh/reference/command-planning#new-feature)
   </Step>
   <Step title="开始功能">
     ```bash
-    npx @caesarlo/sdlc-harness feature start <feature-id>
+    npx @caesarlo/sdlc-harness@latest feature start <feature-id>
     ```
 
     [查看 `feature start` 参数说明 →](/zh/reference/command-feature#start)
@@ -93,7 +93,7 @@ npx @caesarlo/sdlc-harness status
   </Step>
   <Step title="实现并运行验证">
     ```bash
-    npx @caesarlo/sdlc-harness verify <feature-id>
+    npx @caesarlo/sdlc-harness@latest verify <feature-id>
     ```
 
     [查看 `verify` 参数说明 →](/zh/reference/command-evidence#verify)
@@ -102,7 +102,7 @@ npx @caesarlo/sdlc-harness status
   </Step>
   <Step title="记录独立评审">
     ```bash
-    npx @caesarlo/sdlc-harness review record <feature-id> \
+    npx @caesarlo/sdlc-harness@latest review record <feature-id> \
       --reviewer reviewer-id \
       --summary "行为、测试和边界检查通过"
     ```
@@ -113,9 +113,9 @@ npx @caesarlo/sdlc-harness status
   </Step>
   <Step title="完成并审核仓库">
     ```bash
-    npx @caesarlo/sdlc-harness feature complete <feature-id>
-    npx @caesarlo/sdlc-harness validate
-    npx @caesarlo/sdlc-harness session close
+    npx @caesarlo/sdlc-harness@latest feature complete <feature-id>
+    npx @caesarlo/sdlc-harness@latest validate
+    npx @caesarlo/sdlc-harness@latest session close
     ```
 
     参数说明：[完成功能](/zh/reference/command-feature#complete) · [审核仓库](/zh/reference/command-repository#validate) · [结束会话](/zh/reference/command-environment#session-close)

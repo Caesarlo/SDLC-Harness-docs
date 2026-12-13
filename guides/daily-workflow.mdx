@@ -13,8 +13,8 @@ Daily work follows one principle: advance one independently verifiable feature a
 ## 1. Start the session: read instead of guessing
 
 ```bash
-npx @caesarlo/sdlc-harness status
-npx @caesarlo/sdlc-harness validate
+npx @caesarlo/sdlc-harness@latest status
+npx @caesarlo/sdlc-harness@latest validate
 ```
 
 Options: [Read status](/reference/command-repository#status) · [Validate the repository](/reference/command-repository#validate)
@@ -26,8 +26,8 @@ Also read `AGENTS.md`, `feature_list.json`, the relevant `source_refs`, and `pro
 ## 2. Plan: create only when needed
 
 ```bash
-npx @caesarlo/sdlc-harness new-milestone
-npx @caesarlo/sdlc-harness new-feature
+npx @caesarlo/sdlc-harness@latest new-milestone
+npx @caesarlo/sdlc-harness@latest new-feature
 ```
 
 Options: [Create a milestone](/reference/command-planning#new-milestone) · [Create a feature](/reference/command-planning#new-feature)
@@ -35,7 +35,7 @@ Options: [Create a milestone](/reference/command-planning#new-milestone) · [Cre
 When an Agent creates a feature automatically, use a JSON input file inside the repository:
 
 ```bash
-npx @caesarlo/sdlc-harness new-feature --input .harness-input/feature.json
+npx @caesarlo/sdlc-harness@latest new-feature --input .harness-input/feature.json
 ```
 
 [See the `--input` option →](/reference/command-planning#new-feature)
@@ -45,7 +45,7 @@ Input cannot inject a claim, workspace, evidence, or completed state. A feature 
 Before planning the next milestone, archive the previous one once every feature in it is `passing`, so `feature_list.json` starts the new requirement cycle lean instead of accumulating every milestone the repository has ever had:
 
 ```bash
-npx @caesarlo/sdlc-harness milestone archive M1 --actor alice
+npx @caesarlo/sdlc-harness@latest milestone archive M1 --actor alice
 ```
 
 [See the `milestone archive` options →](/reference/command-planning#milestone-archive)
@@ -57,7 +57,7 @@ Archived features keep satisfying dependencies and traceability coverage for the
 The unified lifecycle command is recommended:
 
 ```bash
-npx @caesarlo/sdlc-harness feature start <feature-id>
+npx @caesarlo/sdlc-harness@latest feature start <feature-id>
 ```
 
 [See the `feature start` options →](/reference/command-feature#start)
@@ -65,8 +65,8 @@ npx @caesarlo/sdlc-harness feature start <feature-id>
 Teams can also explicitly claim a specific feature or the highest-priority ready feature:
 
 ```bash
-npx @caesarlo/sdlc-harness claim <feature-id> --owner alice
-npx @caesarlo/sdlc-harness claim --next --owner alice
+npx @caesarlo/sdlc-harness@latest claim <feature-id> --owner alice
+npx @caesarlo/sdlc-harness@latest claim --next --owner alice
 ```
 
 Options: [Claim a specific feature](/reference/command-claim#claim) · [Select a feature automatically](/reference/command-claim#next)
@@ -76,7 +76,7 @@ Lower `priority` values take precedence. Features without a `priority` follow th
 ## 4. Isolate: create a workspace when needed
 
 ```bash
-npx @caesarlo/sdlc-harness workspace create <feature-id> --base main
+npx @caesarlo/sdlc-harness@latest workspace create <feature-id> --base main
 ```
 
 [See the `workspace create` options →](/reference/command-workspace#create)
@@ -90,7 +90,7 @@ Read `testStrategy` in `harness.config.json` and `docs/workflow/06-agile-tdd.md`
 Automated verification:
 
 ```bash
-npx @caesarlo/sdlc-harness verify <feature-id>
+npx @caesarlo/sdlc-harness@latest verify <feature-id>
 ```
 
 [See the `verify` options →](/reference/command-evidence#verify)
@@ -98,7 +98,7 @@ npx @caesarlo/sdlc-harness verify <feature-id>
 A manual verification cannot run as a shell command. Record it with:
 
 ```bash
-npx @caesarlo/sdlc-harness evidence manual <feature-id> \
+npx @caesarlo/sdlc-harness@latest evidence manual <feature-id> \
   --verification 1 --result passed \
   --notes "Completed the keyboard interaction check on Windows 11" --actor alice
 ```
@@ -108,7 +108,7 @@ npx @caesarlo/sdlc-harness evidence manual <feature-id> \
 ## 6. Review: after the latest verification
 
 ```bash
-npx @caesarlo/sdlc-harness review record <feature-id> \
+npx @caesarlo/sdlc-harness@latest review record <feature-id> \
   --reviewer bob --result passed \
   --summary "Acceptance behavior, failure paths, and regression tests meet the requirements"
 ```
@@ -120,8 +120,8 @@ The reviewer must be independent of the claim `owner`. After any code change tha
 ## 7. Complete: let the CLI check the gates atomically
 
 ```bash
-npx @caesarlo/sdlc-harness feature complete <feature-id> --owner alice
-npx @caesarlo/sdlc-harness validate
+npx @caesarlo/sdlc-harness@latest feature complete <feature-id> --owner alice
+npx @caesarlo/sdlc-harness@latest validate
 ```
 
 Options: [Complete a feature](/reference/command-feature#complete) · [Validate the repository](/reference/command-repository#validate)
@@ -131,8 +131,8 @@ If completion fails, do not edit the state directly. Follow the error to restore
 When an external dependency blocks work:
 
 ```bash
-npx @caesarlo/sdlc-harness feature block <feature-id> --reason "Waiting for a test account"
-npx @caesarlo/sdlc-harness feature reopen <feature-id>
+npx @caesarlo/sdlc-harness@latest feature block <feature-id> --reason "Waiting for a test account"
+npx @caesarlo/sdlc-harness@latest feature reopen <feature-id>
 ```
 
 Options: [Block a feature](/reference/command-feature#block) · [Reopen a feature](/reference/command-feature#reopen)
@@ -142,7 +142,7 @@ Options: [Block a feature](/reference/command-feature#block) · [Reopen a featur
 ## 8. Close the session: leave a state others can take over
 
 ```bash
-npx @caesarlo/sdlc-harness session close
+npx @caesarlo/sdlc-harness@latest session close
 ```
 
 [See the `session close` command →](/reference/command-environment#session-close)
@@ -152,7 +152,7 @@ It runs `validate` and the configured environment checks, then summarizes Git st
 Remove the workspace only when you no longer need it:
 
 ```bash
-npx @caesarlo/sdlc-harness workspace remove <feature-id>
+npx @caesarlo/sdlc-harness@latest workspace remove <feature-id>
 ```
 
 [See the `workspace remove` options →](/reference/command-workspace#remove)

@@ -9,7 +9,7 @@ Evidence answers two questions: what conclusion holds, and which code or documen
 ## Automated verification evidence
 
 ```bash
-npx @caesarlo/sdlc-harness verify <feature-id>
+npx @caesarlo/sdlc-harness@latest verify <feature-id>
 ```
 
 [See the `verify` options →](/reference/command-evidence#verify)
@@ -21,7 +21,7 @@ Solo mode creates a temporary claim when needed and releases it afterward. Team 
 ## Manual verification evidence
 
 ```bash
-npx @caesarlo/sdlc-harness evidence manual <feature-id> \
+npx @caesarlo/sdlc-harness@latest evidence manual <feature-id> \
   --verification 1 --result passed \
   --notes "Completed the login flow with a screen reader" --actor alice
 ```
@@ -33,7 +33,7 @@ npx @caesarlo/sdlc-harness evidence manual <feature-id> \
 ## Independent review evidence
 
 ```bash
-npx @caesarlo/sdlc-harness review record <feature-id> \
+npx @caesarlo/sdlc-harness@latest review record <feature-id> \
   --reviewer bob --result passed \
   --summary "Checked behavior, failure paths, security boundaries, and regression tests"
 ```
@@ -45,7 +45,7 @@ The reviewer cannot be the claim `owner`, and the review must occur after the la
 ## Artifact approval
 
 ```bash
-npx @caesarlo/sdlc-harness evidence approval docs/product/requirements.md \
+npx @caesarlo/sdlc-harness@latest evidence approval docs/product/requirements.md \
   --actor product-owner --summary "M1 scope approved"
 ```
 
@@ -56,7 +56,7 @@ An approval is bound to the artifact path, SHA-256 content hash, and current com
 ## GitHub Actions evidence
 
 ```bash
-npx @caesarlo/sdlc-harness evidence import <feature-id> --ci-run <run-id>
+npx @caesarlo/sdlc-harness@latest evidence import <feature-id> --ci-run <run-id>
 ```
 
 [See the `evidence import` options →](/reference/command-evidence#import)

@@ -9,8 +9,8 @@ icon: "arrows-rotate"
 ## 创建
 
 ```bash
-npx @caesarlo/sdlc-harness new-feature
-npx @caesarlo/sdlc-harness new-feature --input planning/feature.json
+npx @caesarlo/sdlc-harness@latest new-feature
+npx @caesarlo/sdlc-harness@latest new-feature --input planning/feature.json
 ```
 
 [查看 `new-feature` 参数说明 →](/zh/reference/command-planning#new-feature)
@@ -20,7 +20,7 @@ npx @caesarlo/sdlc-harness new-feature --input planning/feature.json
 ## 开始
 
 ```bash
-npx @caesarlo/sdlc-harness feature start M1-AUTH-001 --owner alice --actor codex-1 --ttl 120
+npx @caesarlo/sdlc-harness@latest feature start M1-AUTH-001 --owner alice --actor codex-1 --ttl 120
 ```
 
 [查看 `feature start` 参数说明 →](/zh/reference/command-feature#start)
@@ -30,8 +30,8 @@ npx @caesarlo/sdlc-harness feature start M1-AUTH-001 --owner alice --actor codex
 ## 验证与评审
 
 ```bash
-npx @caesarlo/sdlc-harness verify M1-AUTH-001
-npx @caesarlo/sdlc-harness review record M1-AUTH-001 \
+npx @caesarlo/sdlc-harness@latest verify M1-AUTH-001
+npx @caesarlo/sdlc-harness@latest review record M1-AUTH-001 \
   --reviewer bob --summary "验收行为与回归测试通过"
 ```
 
@@ -42,7 +42,7 @@ npx @caesarlo/sdlc-harness review record M1-AUTH-001 \
 ## 完成
 
 ```bash
-npx @caesarlo/sdlc-harness feature complete M1-AUTH-001 --owner alice
+npx @caesarlo/sdlc-harness@latest feature complete M1-AUTH-001 --owner alice
 ```
 
 [查看 `feature complete` 参数说明 →](/zh/reference/command-feature#complete)
@@ -52,8 +52,8 @@ npx @caesarlo/sdlc-harness feature complete M1-AUTH-001 --owner alice
 ## 阻塞和恢复
 
 ```bash
-npx @caesarlo/sdlc-harness feature block M1-AUTH-001 --reason "等待身份提供商测试账号"
-npx @caesarlo/sdlc-harness feature reopen M1-AUTH-001
+npx @caesarlo/sdlc-harness@latest feature block M1-AUTH-001 --reason "等待身份提供商测试账号"
+npx @caesarlo/sdlc-harness@latest feature reopen M1-AUTH-001
 ```
 
 参数说明：[阻塞功能](/zh/reference/command-feature#block) · [重新打开功能](/zh/reference/command-feature#reopen)
@@ -63,7 +63,7 @@ block 会写入 blocker、释放 claim 并进入 `blocked`。reopen 会清除 bl
 ## 释放
 
 ```bash
-npx @caesarlo/sdlc-harness release M1-AUTH-001 --owner alice
+npx @caesarlo/sdlc-harness@latest release M1-AUTH-001 --owner alice
 ```
 
 [查看 `release` 参数说明 →](/zh/reference/command-claim#release)

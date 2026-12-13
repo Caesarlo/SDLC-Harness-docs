@@ -11,7 +11,7 @@ These commands produce auditable evidence. `verify` executes verification comman
 Execute every automated verification command declared by a feature and record the results.
 
 ```bash
-npx @caesarlo/sdlc-harness verify <feature-id>
+npx @caesarlo/sdlc-harness@latest verify <feature-id>
 ```
 
 | Argument | Type | Required | Default | Description |
@@ -29,7 +29,7 @@ Team mode requires the feature to have an active claim. In Solo mode, the comman
 Record manual evidence for one `manual` verification item.
 
 ```bash
-npx @caesarlo/sdlc-harness evidence manual <feature-id> \
+npx @caesarlo/sdlc-harness@latest evidence manual <feature-id> \
   --verification <index> --result <passed|failed> \
   --notes <text> [--actor <id>]
 ```
@@ -47,7 +47,7 @@ npx @caesarlo/sdlc-harness evidence manual <feature-id> \
 Record a review conclusion for the current commit.
 
 ```bash
-npx @caesarlo/sdlc-harness review record <feature-id> \
+npx @caesarlo/sdlc-harness@latest review record <feature-id> \
   --reviewer <id> --summary <text> [--result <passed|failed>]
 ```
 
@@ -63,7 +63,7 @@ npx @caesarlo/sdlc-harness review record <feature-id> \
 Record project-level approval bound to the hash of the current file content.
 
 ```bash
-npx @caesarlo/sdlc-harness evidence approval <artifact> \
+npx @caesarlo/sdlc-harness@latest evidence approval <artifact> \
   --actor <id> --summary <text>
 ```
 
@@ -80,7 +80,7 @@ After the file content changes, the original approval's content hash no longer m
 Validate and import a GitHub Actions run as test evidence.
 
 ```bash
-npx @caesarlo/sdlc-harness evidence import <feature-id> \
+npx @caesarlo/sdlc-harness@latest evidence import <feature-id> \
   --ci-run <run-id> [--owner <github-owner>] [--repo <github-repo>]
 ```
 

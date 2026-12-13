@@ -9,7 +9,7 @@ Workspace 使用 Git worktree 为功能创建隔离目录和 `feature/<feature-i
 ## `workspace create` {#create}
 
 ```bash
-npx @caesarlo/sdlc-harness workspace create <feature-id> [--base <branch>]
+npx @caesarlo/sdlc-harness@latest workspace create <feature-id> [--base <branch>]
 ```
 
 | 参数 | 类型 | 必填 | 默认值 | 说明 |
@@ -22,7 +22,7 @@ npx @caesarlo/sdlc-harness workspace create <feature-id> [--base <branch>]
 ## `workspace status` {#status}
 
 ```bash
-npx @caesarlo/sdlc-harness workspace status
+npx @caesarlo/sdlc-harness@latest workspace status
 ```
 
 该命令没有参数。它以 JSON 输出已登记 workspace 的路径、分支、基础提交、claim 是否有效以及目录是否仍存在，不修改仓库。
@@ -30,7 +30,7 @@ npx @caesarlo/sdlc-harness workspace status
 ## `workspace remove` {#remove}
 
 ```bash
-npx @caesarlo/sdlc-harness workspace remove <feature-id> [--force]
+npx @caesarlo/sdlc-harness@latest workspace remove <feature-id> [--force]
 ```
 
 | 参数 | 类型 | 必填 | 默认值 | 说明 |
@@ -43,7 +43,7 @@ npx @caesarlo/sdlc-harness workspace remove <feature-id> [--force]
 ## `workspace prune` {#prune}
 
 ```bash
-npx @caesarlo/sdlc-harness workspace prune [--force]
+npx @caesarlo/sdlc-harness@latest workspace prune [--force]
 ```
 
 只考虑 claim 已释放或过期的 workspace；有效 claim 对应的 workspace 永远跳过。默认跳过有未提交或未推送工作的目录，`--force` 会强制移除这些目录。

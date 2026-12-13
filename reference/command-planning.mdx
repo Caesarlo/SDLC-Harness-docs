@@ -11,8 +11,8 @@ Planning commands add milestones or features to `feature_list.json`. They use co
 Create a feature interactively or import one from a JSON file in the repository.
 
 ```bash
-npx @caesarlo/sdlc-harness new-feature
-npx @caesarlo/sdlc-harness new-feature --input planning/feature.json
+npx @caesarlo/sdlc-harness@latest new-feature
+npx @caesarlo/sdlc-harness@latest new-feature --input planning/feature.json
 ```
 
 | Argument | Type | Required | Default | Description |
@@ -28,7 +28,7 @@ Without `--input`, the command prompts for the ID, milestone, title, observable 
 Create a milestone interactively.
 
 ```bash
-npx @caesarlo/sdlc-harness new-milestone
+npx @caesarlo/sdlc-harness@latest new-milestone
 ```
 
 This command has no CLI arguments. It prompts for the milestone ID, title, and objective. The ID must be unique. On success, it appends the milestone to `feature_list.json`.
@@ -38,7 +38,7 @@ This command has no CLI arguments. It prompts for the milestone ID, title, and o
 Move a completed milestone, and every feature in it, out of `feature_list.json` into `.harness/archive/<milestone-id>.json`.
 
 ```bash
-npx @caesarlo/sdlc-harness milestone archive M1 --actor alice
+npx @caesarlo/sdlc-harness@latest milestone archive M1 --actor alice
 ```
 
 | Argument | Type | Required | Default | Description |
@@ -54,7 +54,7 @@ Archived features are not deleted from the project's history — they still sati
 List archived milestones.
 
 ```bash
-npx @caesarlo/sdlc-harness milestone list-archived
+npx @caesarlo/sdlc-harness@latest milestone list-archived
 ```
 
 This command has no arguments and does not modify the repository. It prints a JSON array with each archived milestone's `id`, `title`, feature count, and `archived_at`/`archived_by`.

@@ -24,7 +24,7 @@ Team 模式不会隐式认领或释放功能。执行 `verify` 等后续写操�
 - 多个 Agent 会话可以共享同一 owner，并使用不同的 actor ID，但每个功能只能有一个 claim。
 
 ```bash
-npx @caesarlo/sdlc-harness claim M1-AUTH-001 \
+npx @caesarlo/sdlc-harness@latest claim M1-AUTH-001 \
   --owner alice --actor codex-1 --ttl 120
 ```
 
@@ -35,7 +35,7 @@ npx @caesarlo/sdlc-harness claim M1-AUTH-001 \
 长期工作应在过期前续租：
 
 ```bash
-npx @caesarlo/sdlc-harness claim renew M1-AUTH-001 --owner alice --ttl 120
+npx @caesarlo/sdlc-harness@latest claim renew M1-AUTH-001 --owner alice --ttl 120
 ```
 
 [查看 `claim renew` 参数说明 →](/zh/reference/command-claim#renew)
@@ -43,7 +43,7 @@ npx @caesarlo/sdlc-harness claim renew M1-AUTH-001 --owner alice --ttl 120
 只有租约已过期时才能接管：
 
 ```bash
-npx @caesarlo/sdlc-harness claim M1-AUTH-001 \
+npx @caesarlo/sdlc-harness@latest claim M1-AUTH-001 \
   --takeover-expired --owner bob --actor claude-2
 ```
 
@@ -58,7 +58,7 @@ npx @caesarlo/sdlc-harness claim M1-AUTH-001 \
 ## 认领下一个功能
 
 ```bash
-npx @caesarlo/sdlc-harness claim --next --owner alice
+npx @caesarlo/sdlc-harness@latest claim --next --owner alice
 ```
 
 [查看 `claim --next` 参数说明 →](/zh/reference/command-claim#next)
@@ -68,7 +68,7 @@ npx @caesarlo/sdlc-harness claim --next --owner alice
 ## 跨机器同步
 
 ```bash
-npx @caesarlo/sdlc-harness claim M1-AUTH-001 --owner alice --push
+npx @caesarlo/sdlc-harness@latest claim M1-AUTH-001 --owner alice --push
 ```
 
 [查看 `claim --push` 参数说明 →](/zh/reference/command-claim#push)
@@ -78,8 +78,8 @@ npx @caesarlo/sdlc-harness claim M1-AUTH-001 --owner alice --push
 ## 独立 workspace
 
 ```bash
-npx @caesarlo/sdlc-harness workspace create M1-AUTH-001 --base main
-npx @caesarlo/sdlc-harness workspace status
+npx @caesarlo/sdlc-harness@latest workspace create M1-AUTH-001 --base main
+npx @caesarlo/sdlc-harness@latest workspace status
 ```
 
 参数说明：[创建 workspace](/zh/reference/command-workspace#create) · [查看 workspace](/zh/reference/command-workspace#status)
@@ -89,8 +89,8 @@ workspace 位于 `.worktrees/<feature-id>`，分支为 `feature/<id>`。状态�
 完成并推送后移除：
 
 ```bash
-npx @caesarlo/sdlc-harness workspace remove M1-AUTH-001
-npx @caesarlo/sdlc-harness workspace prune
+npx @caesarlo/sdlc-harness@latest workspace remove M1-AUTH-001
+npx @caesarlo/sdlc-harness@latest workspace prune
 ```
 
 参数说明：[移除 workspace](/zh/reference/command-workspace#remove) · [批量清理 workspace](/zh/reference/command-workspace#prune)

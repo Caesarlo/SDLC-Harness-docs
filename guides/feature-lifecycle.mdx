@@ -9,8 +9,8 @@ Features have only four states: `not_started`, `in_progress`, `blocked`, and `pa
 ## Create
 
 ```bash
-npx @caesarlo/sdlc-harness new-feature
-npx @caesarlo/sdlc-harness new-feature --input planning/feature.json
+npx @caesarlo/sdlc-harness@latest new-feature
+npx @caesarlo/sdlc-harness@latest new-feature --input planning/feature.json
 ```
 
 [See the `new-feature` options →](/reference/command-planning#new-feature)
@@ -20,7 +20,7 @@ The input file must be inside the repository and cannot preset a claim, evidence
 ## Start
 
 ```bash
-npx @caesarlo/sdlc-harness feature start M1-AUTH-001 --owner alice --actor codex-1 --ttl 120
+npx @caesarlo/sdlc-harness@latest feature start M1-AUTH-001 --owner alice --actor codex-1 --ttl 120
 ```
 
 [See the `feature start` options →](/reference/command-feature#start)
@@ -30,8 +30,8 @@ Before starting, the command checks that the feature is ready based on its statu
 ## Verify and review
 
 ```bash
-npx @caesarlo/sdlc-harness verify M1-AUTH-001
-npx @caesarlo/sdlc-harness review record M1-AUTH-001 \
+npx @caesarlo/sdlc-harness@latest verify M1-AUTH-001
+npx @caesarlo/sdlc-harness@latest review record M1-AUTH-001 \
   --reviewer bob --summary "Acceptance behavior and regression tests passed"
 ```
 
@@ -42,7 +42,7 @@ Options: [Run automated verification](/reference/command-evidence#verify) · [Re
 ## Complete
 
 ```bash
-npx @caesarlo/sdlc-harness feature complete M1-AUTH-001 --owner alice
+npx @caesarlo/sdlc-harness@latest feature complete M1-AUTH-001 --owner alice
 ```
 
 [See the `feature complete` options →](/reference/command-feature#complete)
@@ -52,8 +52,8 @@ The command requires a valid claim, passing dependencies, passing results for ev
 ## Block and reopen
 
 ```bash
-npx @caesarlo/sdlc-harness feature block M1-AUTH-001 --reason "Waiting for an identity-provider test account"
-npx @caesarlo/sdlc-harness feature reopen M1-AUTH-001
+npx @caesarlo/sdlc-harness@latest feature block M1-AUTH-001 --reason "Waiting for an identity-provider test account"
+npx @caesarlo/sdlc-harness@latest feature reopen M1-AUTH-001
 ```
 
 Options: [Block a feature](/reference/command-feature#block) · [Reopen a feature](/reference/command-feature#reopen)
@@ -63,7 +63,7 @@ Options: [Block a feature](/reference/command-feature#block) · [Reopen a featur
 ## Release
 
 ```bash
-npx @caesarlo/sdlc-harness release M1-AUTH-001 --owner alice
+npx @caesarlo/sdlc-harness@latest release M1-AUTH-001 --owner alice
 ```
 
 [See the `release` options →](/reference/command-claim#release)

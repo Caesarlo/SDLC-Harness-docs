@@ -11,7 +11,7 @@ These commands install SDLC Harness, audit repository state, and read governance
 Generate the complete SDLC Harness protocol files in the current directory.
 
 ```bash
-npx @caesarlo/sdlc-harness init [--force]
+npx @caesarlo/sdlc-harness@latest init [--force]
 ```
 
 | Argument | Type | Required | Default | Description |
@@ -25,7 +25,7 @@ On success, `init` prints the number of files written and returns `0`. It exits 
 Add SDLC Harness to an existing project while writing only missing files.
 
 ```bash
-npx @caesarlo/sdlc-harness adopt
+npx @caesarlo/sdlc-harness@latest adopt
 ```
 
 This command has no arguments. Existing files remain unchanged. If the repository already has an `AGENTS.md`, Harness rules are written to `AGENTS.sdlc-harness.md`, which you must reference from the existing `AGENTS.md`.
@@ -35,7 +35,7 @@ This command has no arguments. Existing files remain unchanged. If the repositor
 Run all repository governance audits.
 
 ```bash
-npx @caesarlo/sdlc-harness validate
+npx @caesarlo/sdlc-harness@latest validate
 ```
 
 This command has no arguments. When every audit passes, it prints `All checks passed.` and returns `0`. If any governance rule fails, it prints categorized errors and returns nonzero. `validate` audits repository records for compliance; it does not execute the verification commands declared by features.
@@ -45,7 +45,7 @@ This command has no arguments. When every audit passes, it prints `All checks pa
 Output a JSON summary of current features, approvals, traceability gaps, and recommended next steps.
 
 ```bash
-npx @caesarlo/sdlc-harness status
+npx @caesarlo/sdlc-harness@latest status
 ```
 
 This command has no arguments and does not modify the repository. See [Status and traceability output](/reference/status-and-traceability-output#status) for field definitions.
@@ -55,7 +55,7 @@ This command has no arguments and does not modify the repository. See [Status an
 Build and output the complete traceability matrix.
 
 ```bash
-npx @caesarlo/sdlc-harness traceability
+npx @caesarlo/sdlc-harness@latest traceability
 ```
 
 This command has no arguments and does not modify the repository. When the matrix applies, any actual gap makes the command return nonzero, including uncovered requirements, orphan stories or features, and uncovered or unverified acceptance criteria. It returns `0` when there are no actual gaps. See [Status and traceability output](/reference/status-and-traceability-output#traceability) for field definitions.

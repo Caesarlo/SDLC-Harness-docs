@@ -6,7 +6,7 @@ icon: "code-branch"
 
 Use a Hub when a change spans independent Git repositories. For example, a client feature depends on a service change and both must agree on a contract. The Hub coordinates that dependency while each repository keeps its own features, evidence and release policy.
 
-For several people working in one repository, see [Team collaboration](/guides/team-collaboration). The examples below use SDLC Harness 0.4.1.
+For several people working in one repository, see [Team collaboration](/guides/team-collaboration). The examples use the npm latest tag and were tested with SDLC Harness 0.4.1.
 
 ```mermaid
 flowchart TB
@@ -35,7 +35,7 @@ workspace/
 ```
 
 ```bash
-npx --yes @caesarlo/sdlc-harness@0.4.1 hub init
+npx --yes @caesarlo/sdlc-harness@latest hub init
 ```
 
 Edit the generated `harness.hub.json`. Substitute your actual repository paths, feature IDs and integration script. The CLI does not create repositories, features or test scripts.
@@ -65,14 +65,14 @@ Edit the generated `harness.hub.json`. Substitute your actual repository paths, 
 Shared paths stay inside the Hub directory. If a checkout lives elsewhere, map its registered alias to a local path. The following command is optional. Keep `.harness/hub.local.json` out of Git.
 
 ```bash
-npx --yes @caesarlo/sdlc-harness@0.4.1 hub join web "/path/to/client"
+npx --yes @caesarlo/sdlc-harness@latest hub join web "/path/to/client"
 ```
 
 ## 2. Resolve dependencies and review contracts
 
 ```bash
-npx --yes @caesarlo/sdlc-harness@0.4.1 hub status
-npx --yes @caesarlo/sdlc-harness@0.4.1 context --hub
+npx --yes @caesarlo/sdlc-harness@latest hub status
+npx --yes @caesarlo/sdlc-harness@latest context --hub
 ```
 
 The first status check deliberately reports `drift` because `expected` is empty. Review the producer file and consumer compatibility. Copy the approved SHA-256 from `contracts["service-api"]` into `expected` and rerun the check. A hash detects byte changes. It cannot establish compatibility.
@@ -90,8 +90,8 @@ The dependency key is the consumer. Here `api:F-07` must be passing or archived 
 ## 3. Claim work and recover after interruptions
 
 ```bash
-npx --yes @caesarlo/sdlc-harness@0.4.1 hub claim alice web:F-12
-npx --yes @caesarlo/sdlc-harness@0.4.1 hub workspace alice web:F-12
+npx --yes @caesarlo/sdlc-harness@latest hub claim alice web:F-12
+npx --yes @caesarlo/sdlc-harness@latest hub workspace alice web:F-12
 ```
 
 Use the same owner for both calls. The second command creates an optional worktree from the configured branch. Continue verification, review and completion in the feature repository. For multiple IDs, each step runs in order. After a partial failure, check `.harness/operations.jsonl`, the lease and any existing worktrees. Resolve the cause and retry. Completed steps may remain in place. There is no distributed lock or automatic rollback.
@@ -101,9 +101,9 @@ Before creating a worktree, check that the child repository ignores `.worktrees/
 ## 4. Verify the integration
 
 ```bash
-npx --yes @caesarlo/sdlc-harness@0.4.1 hub status
-npx --yes @caesarlo/sdlc-harness@0.4.1 hub verify
-npx --yes @caesarlo/sdlc-harness@0.4.1 hub check
+npx --yes @caesarlo/sdlc-harness@latest hub status
+npx --yes @caesarlo/sdlc-harness@latest hub verify
+npx --yes @caesarlo/sdlc-harness@latest hub check
 ```
 
 Run these commands from the Hub directory with all repositories available. Review `commands.e2e` before running it. The project script starts any required services and tests the selected checkouts. Confirm it targets the intended worktrees. A successful status alone does not prove that every feature is complete.
@@ -113,8 +113,8 @@ The Hub records the result in `.harness/integration.json`. Use `hub check` to co
 ## 5. Inspect the last snapshot offline
 
 ```bash
-npx --yes @caesarlo/sdlc-harness@0.4.1 hub sync
-npx --yes @caesarlo/sdlc-harness@0.4.1 hub snapshot
+npx --yes @caesarlo/sdlc-harness@latest hub sync
+npx --yes @caesarlo/sdlc-harness@latest hub snapshot
 ```
 
 Run `sync` while all repositories are present. It updates `.harness/hub-state.lock.json` without fetching or merging Git branches. A missing checkout preserves the previous snapshot. Offline output has `current: false` and cannot authorize acceptance.

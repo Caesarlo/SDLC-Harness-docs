@@ -10,7 +10,7 @@ icon: "screwdriver-wrench"
 
 ```bash
 node --version
-npx @caesarlo/sdlc-harness --help
+npx @caesarlo/sdlc-harness@latest --help
 ```
 
 直接运行 `sdlc-harness` 需要已安装 CLI；未安装时使用完整 npx 包名。
@@ -30,7 +30,7 @@ npx @caesarlo/sdlc-harness --help
 ## 功能无法开始或认领
 
 ```bash
-npx @caesarlo/sdlc-harness status
+npx @caesarlo/sdlc-harness@latest status
 ```
 
 [查看 `status` 命令说明 →](/zh/reference/command-repository#status)
@@ -42,7 +42,7 @@ npx @caesarlo/sdlc-harness status
 原 owner 可续租；其他 owner 只能显式接管过期 claim：
 
 ```bash
-npx @caesarlo/sdlc-harness claim <feature-id> --takeover-expired --owner bob
+npx @caesarlo/sdlc-harness@latest claim <feature-id> --takeover-expired --owner bob
 ```
 
 [查看过期接管参数说明 →](/zh/reference/command-claim#takeover-expired)
@@ -54,8 +54,8 @@ npx @caesarlo/sdlc-harness claim <feature-id> --takeover-expired --owner bob
 Team 模式不会自动 claim：
 
 ```bash
-npx @caesarlo/sdlc-harness claim <feature-id> --owner alice
-npx @caesarlo/sdlc-harness verify <feature-id>
+npx @caesarlo/sdlc-harness@latest claim <feature-id> --owner alice
+npx @caesarlo/sdlc-harness@latest verify <feature-id>
 ```
 
 参数说明：[认领功能](/zh/reference/command-claim#claim) · [执行验证](/zh/reference/command-evidence#verify)
@@ -67,7 +67,7 @@ Solo 模式也会拒绝与其他 owner 的活跃 claim 竞争。
 `verify` 不会把人工描述当作 shell 命令。使用：
 
 ```bash
-npx @caesarlo/sdlc-harness evidence manual <feature-id> \
+npx @caesarlo/sdlc-harness@latest evidence manual <feature-id> \
   --verification 1 --result passed --notes "实际环境和观察结果"
 ```
 
@@ -92,7 +92,7 @@ npx @caesarlo/sdlc-harness evidence manual <feature-id> \
 ## `[stage-gate]` 或 `[traceability]` 失败
 
 ```bash
-npx @caesarlo/sdlc-harness traceability
+npx @caesarlo/sdlc-harness@latest traceability
 ```
 
 [查看 `traceability` 命令说明 →](/zh/reference/command-repository#traceability)
@@ -110,7 +110,7 @@ npx @caesarlo/sdlc-harness traceability
 审批绑定内容哈希。文件修改后需要确认新内容并重新执行：
 
 ```bash
-npx @caesarlo/sdlc-harness evidence approval <artifact> \
+npx @caesarlo/sdlc-harness@latest evidence approval <artifact> \
   --actor <id> --summary <text>
 ```
 
@@ -131,7 +131,7 @@ npx @caesarlo/sdlc-harness evidence approval <artifact> \
 ## `env check` 失败
 
 ```bash
-npx @caesarlo/sdlc-harness env
+npx @caesarlo/sdlc-harness@latest env
 ```
 
 [查看 `env` 命令说明 →](/zh/reference/command-environment#env)

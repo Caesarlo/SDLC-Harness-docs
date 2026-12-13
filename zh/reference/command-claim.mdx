@@ -11,7 +11,7 @@ Claim 保证一个功能在租约有效期内只有一个责任主体。`--next`
 认领指定功能。
 
 ```bash
-npx @caesarlo/sdlc-harness claim <feature-id> \
+npx @caesarlo/sdlc-harness@latest claim <feature-id> \
   [--owner <name>] [--actor <id>] [--ttl <minutes>]
 ```
 
@@ -29,7 +29,7 @@ npx @caesarlo/sdlc-harness claim <feature-id> \
 自动选择一个可认领功能。
 
 ```bash
-npx @caesarlo/sdlc-harness claim --next \
+npx @caesarlo/sdlc-harness@latest claim --next \
   [--owner <name>] [--actor <id>] [--ttl <minutes>]
 ```
 
@@ -40,7 +40,7 @@ npx @caesarlo/sdlc-harness claim --next \
 从当前时间重新计算现有 claim 的租约截止时间。
 
 ```bash
-npx @caesarlo/sdlc-harness claim renew <feature-id> \
+npx @caesarlo/sdlc-harness@latest claim renew <feature-id> \
   [--owner <name>] [--ttl <minutes>]
 ```
 
@@ -51,7 +51,7 @@ npx @caesarlo/sdlc-harness claim renew <feature-id> \
 接管已经过期的 claim。
 
 ```bash
-npx @caesarlo/sdlc-harness claim <feature-id> --takeover-expired \
+npx @caesarlo/sdlc-harness@latest claim <feature-id> --takeover-expired \
   [--owner <name>] [--actor <id>] [--ttl <minutes>]
 ```
 
@@ -62,7 +62,7 @@ npx @caesarlo/sdlc-harness claim <feature-id> --takeover-expired \
 认领功能、提交 claim 变更并推送到远端。
 
 ```bash
-npx @caesarlo/sdlc-harness claim <feature-id> --push \
+npx @caesarlo/sdlc-harness@latest claim <feature-id> --push \
   [--owner <name>] [--actor <id>] [--ttl <minutes>] \
   [--remote <name>] [--branch <branch>]
 ```
@@ -79,7 +79,7 @@ npx @caesarlo/sdlc-harness claim <feature-id> --push \
 释放 claim。
 
 ```bash
-npx @caesarlo/sdlc-harness release <feature-id> [--owner <name>]
+npx @caesarlo/sdlc-harness@latest release <feature-id> [--owner <name>]
 ```
 
 | 参数 | 类型 | 必填 | 默认值 | 说明 |

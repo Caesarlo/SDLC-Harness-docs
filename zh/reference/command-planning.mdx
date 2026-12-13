@@ -11,8 +11,8 @@ icon: "list-check"
 交互创建功能，或从仓库内 JSON 文件导入功能。
 
 ```bash
-npx @caesarlo/sdlc-harness new-feature
-npx @caesarlo/sdlc-harness new-feature --input planning/feature.json
+npx @caesarlo/sdlc-harness@latest new-feature
+npx @caesarlo/sdlc-harness@latest new-feature --input planning/feature.json
 ```
 
 | 参数 | 类型 | 必填 | 默认值 | 说明 |
@@ -28,7 +28,7 @@ npx @caesarlo/sdlc-harness new-feature --input planning/feature.json
 交互创建里程碑。
 
 ```bash
-npx @caesarlo/sdlc-harness new-milestone
+npx @caesarlo/sdlc-harness@latest new-milestone
 ```
 
 该命令没有 CLI 参数。它交互询问里程碑 ID、标题和目标。ID 必须唯一；成功后向 `feature_list.json` 追加里程碑。
@@ -38,7 +38,7 @@ npx @caesarlo/sdlc-harness new-milestone
 把一个已完成的里程碑及其全部功能从 `feature_list.json` 移入 `.harness/archive/<milestone-id>.json`。
 
 ```bash
-npx @caesarlo/sdlc-harness milestone archive M1 --actor alice
+npx @caesarlo/sdlc-harness@latest milestone archive M1 --actor alice
 ```
 
 | 参数 | 类型 | 必填 | 默认值 | 说明 |
@@ -54,7 +54,7 @@ npx @caesarlo/sdlc-harness milestone archive M1 --actor alice
 列出已归档的里程碑。
 
 ```bash
-npx @caesarlo/sdlc-harness milestone list-archived
+npx @caesarlo/sdlc-harness@latest milestone list-archived
 ```
 
 该命令没有参数，也不会修改仓库。它输出一个 JSON 数组，包含每个已归档里程碑的 `id`、`title`、功能数量和 `archived_at`/`archived_by`。

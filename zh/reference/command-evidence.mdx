@@ -11,7 +11,7 @@ icon: "fingerprint"
 执行功能声明的全部自动验证命令并记录结果。
 
 ```bash
-npx @caesarlo/sdlc-harness verify <feature-id>
+npx @caesarlo/sdlc-harness@latest verify <feature-id>
 ```
 
 | 参数 | 类型 | 必填 | 默认值 | 说明 |
@@ -29,7 +29,7 @@ Team 模式要求功能已有有效 claim。Solo 模式在必要时为 `defaultO
 为一个 `manual` 验证项记录人工证据。
 
 ```bash
-npx @caesarlo/sdlc-harness evidence manual <feature-id> \
+npx @caesarlo/sdlc-harness@latest evidence manual <feature-id> \
   --verification <index> --result <passed|failed> \
   --notes <text> [--actor <id>]
 ```
@@ -47,7 +47,7 @@ npx @caesarlo/sdlc-harness evidence manual <feature-id> \
 为当前 commit 记录评审结论。
 
 ```bash
-npx @caesarlo/sdlc-harness review record <feature-id> \
+npx @caesarlo/sdlc-harness@latest review record <feature-id> \
   --reviewer <id> --summary <text> [--result <passed|failed>]
 ```
 
@@ -63,7 +63,7 @@ npx @caesarlo/sdlc-harness review record <feature-id> \
 记录与当前文件内容哈希绑定的项目级审批。
 
 ```bash
-npx @caesarlo/sdlc-harness evidence approval <artifact> \
+npx @caesarlo/sdlc-harness@latest evidence approval <artifact> \
   --actor <id> --summary <text>
 ```
 
@@ -80,7 +80,7 @@ npx @caesarlo/sdlc-harness evidence approval <artifact> \
 验证并导入 GitHub Actions run 作为测试证据。
 
 ```bash
-npx @caesarlo/sdlc-harness evidence import <feature-id> \
+npx @caesarlo/sdlc-harness@latest evidence import <feature-id> \
   --ci-run <run-id> [--owner <github-owner>] [--repo <github-repo>]
 ```
 

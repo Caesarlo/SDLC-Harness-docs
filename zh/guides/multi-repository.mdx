@@ -6,7 +6,7 @@ icon: "code-branch"
 
 一次改动涉及多个独立 Git 仓库时，可以用 Hub 协调。例如，客户端功能依赖服务端变更，双方还需要使用同一份接口契约。Hub 负责检查跨仓依赖，各仓继续维护自己的功能、证据和发布策略。
 
-如果多人只在同一个仓库工作，参阅[团队协作](/zh/guides/team-collaboration)。下文使用 SDLC Harness 0.4.1。
+如果多人只在同一个仓库工作，参阅[团队协作](/zh/guides/team-collaboration)。下文命令使用 npm 的 latest 标签，已在 SDLC Harness 0.4.1 验证。
 
 ```mermaid
 flowchart TB
@@ -35,7 +35,7 @@ workspace/
 ```
 
 ```bash
-npx --yes @caesarlo/sdlc-harness@0.4.1 hub init
+npx --yes @caesarlo/sdlc-harness@latest hub init
 ```
 
 编辑生成的 `harness.hub.json`。将路径、功能 ID 和集成脚本换成项目中的实际值。CLI 不会自动创建业务仓库、功能或测试脚本。
@@ -65,14 +65,14 @@ npx --yes @caesarlo/sdlc-harness@0.4.1 hub init
 共享清单中的路径必须位于 Hub 目录内。如果某个仓库放在别处，可以用下面的可选命令为已登记的别名覆盖本机路径。不要把 `.harness/hub.local.json` 提交到 Git。
 
 ```bash
-npx --yes @caesarlo/sdlc-harness@0.4.1 hub join web "/path/to/client"
+npx --yes @caesarlo/sdlc-harness@latest hub join web "/path/to/client"
 ```
 
 ## 2. 处理依赖和契约变化
 
 ```bash
-npx --yes @caesarlo/sdlc-harness@0.4.1 hub status
-npx --yes @caesarlo/sdlc-harness@0.4.1 context --hub
+npx --yes @caesarlo/sdlc-harness@latest hub status
+npx --yes @caesarlo/sdlc-harness@latest context --hub
 ```
 
 首次运行会报告 `drift`，因为示例中的 `expected` 留空。先审核服务端文件和客户端兼容性，确认后再把 `contracts["service-api"]` 返回的 SHA-256 填入 `expected` 并复查。哈希只能识别字节变化，接口是否兼容仍需测试。
@@ -90,8 +90,8 @@ npx --yes @caesarlo/sdlc-harness@0.4.1 context --hub
 ## 3. 认领任务与中断恢复
 
 ```bash
-npx --yes @caesarlo/sdlc-harness@0.4.1 hub claim alice web:F-12
-npx --yes @caesarlo/sdlc-harness@0.4.1 hub workspace alice web:F-12
+npx --yes @caesarlo/sdlc-harness@latest hub claim alice web:F-12
+npx --yes @caesarlo/sdlc-harness@latest hub workspace alice web:F-12
 ```
 
 两条命令使用相同的负责人。第二条按配置的分支创建可选工作树。功能验证、评审和完成仍在所属仓库执行。传入多个 ID 时会逐项执行。部分失败后，检查 `.harness/operations.jsonl`、租约和已有工作树，处理原因再重试。已完成步骤可能保留，跨仓操作没有分布式锁，也不会自动回滚。
@@ -101,9 +101,9 @@ npx --yes @caesarlo/sdlc-harness@0.4.1 hub workspace alice web:F-12
 ## 4. 联合验收
 
 ```bash
-npx --yes @caesarlo/sdlc-harness@0.4.1 hub status
-npx --yes @caesarlo/sdlc-harness@0.4.1 hub verify
-npx --yes @caesarlo/sdlc-harness@0.4.1 hub check
+npx --yes @caesarlo/sdlc-harness@latest hub status
+npx --yes @caesarlo/sdlc-harness@latest hub verify
+npx --yes @caesarlo/sdlc-harness@latest hub check
 ```
 
 在 Hub 目录中执行，确保各仓库均可访问。执行前审核 `commands.e2e`。项目脚本负责启动必要的服务并测试目标检出目录，要确认它使用的是预期工作树。状态检查通过不能证明所有功能已经完成。
@@ -113,8 +113,8 @@ Hub 把联合验收记录写入 `.harness/integration.json`。用 `hub check` �
 ## 5. 离线查看最近快照
 
 ```bash
-npx --yes @caesarlo/sdlc-harness@0.4.1 hub sync
-npx --yes @caesarlo/sdlc-harness@0.4.1 hub snapshot
+npx --yes @caesarlo/sdlc-harness@latest hub sync
+npx --yes @caesarlo/sdlc-harness@latest hub snapshot
 ```
 
 各仓库齐全时执行 `sync`。它更新 `.harness/hub-state.lock.json`，不会拉取或合并 Git 分支。缺仓时保留上一次快照。离线输出带有 `current: false`，不能用于批准验收。

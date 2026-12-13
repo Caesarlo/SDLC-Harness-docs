@@ -5,7 +5,7 @@ icon: "stopwatch"
 ---
 
 <Note>
-  This workflow requires SDLC Harness 0.4.0. Check your CLI with `npx @caesarlo/sdlc-harness@0.4.0 context --help` before migrating.
+  This workflow requires SDLC Harness 0.4.0 or later. Interactive examples follow the npm latest tag. Pin a tested version in CI and hooks. Check your CLI with `npx @caesarlo/sdlc-harness@latest context --help` before migrating.
 </Note>
 
 [Architecture and workflow diagrams](/concepts/architecture)
@@ -15,9 +15,9 @@ icon: "stopwatch"
 Pick a feature with a focused automated command and a separate project-wide check. Keep manual checks. Confirm that the focused tests cover the behavior and that the full check is configured under `commands.verify`. Use a disposable copy for timed runs because `verify` writes evidence. In team mode, use a valid claim in that copy.
 
 ```bash
-npx @caesarlo/sdlc-harness@0.4.0 doctor
-npx @caesarlo/sdlc-harness@0.4.0 upgrade --dry-run --features F-001
-npx @caesarlo/sdlc-harness@0.4.0 verify F-001 --plan
+npx @caesarlo/sdlc-harness@latest doctor
+npx @caesarlo/sdlc-harness@latest upgrade --dry-run --features F-001
+npx @caesarlo/sdlc-harness@latest verify F-001 --plan
 ```
 
 Review the suggested IDs and files. A text match cannot establish test coverage. Inspect any custom instructions that reinstall dependencies, run a whole build on startup, or require reading the full history. Record the original state before applying any changes.
@@ -25,9 +25,9 @@ Review the suggested IDs and files. A text match cannot establish test coverage.
 ## Migrate deliberately
 
 ```bash
-npx @caesarlo/sdlc-harness@0.4.0 upgrade --apply --features F-001
-npx @caesarlo/sdlc-harness@0.4.0 validate
-npx @caesarlo/sdlc-harness@0.4.0 verify F-001 --plan
+npx @caesarlo/sdlc-harness@latest upgrade --apply --features F-001
+npx @caesarlo/sdlc-harness@latest validate
+npx @caesarlo/sdlc-harness@latest verify F-001 --plan
 ```
 
 The policy changes **session defaults and milestone acceptance for the repository**. Only the selected feature receives the `full` tier on its matching automated command. The CLI refuses a selected feature without another local automated check. Keep compound commands under explicit review. Configure every local runner, Git hook and CI job that checks the new evidence to use a compatible build before completing the feature.
@@ -42,11 +42,11 @@ The policy changes **session defaults and milestone acceptance for the repositor
 ## Resume and verify
 
 ```bash
-npx @caesarlo/sdlc-harness@0.4.0 context --limit 3
-npx @caesarlo/sdlc-harness@0.4.0 feature show F-001 --with-refs
-npx @caesarlo/sdlc-harness@0.4.0 docs show "docs/product/requirements.md#FR-1"
-npx @caesarlo/sdlc-harness@0.4.0 verify F-001
-npx @caesarlo/sdlc-harness@0.4.0 session close
+npx @caesarlo/sdlc-harness@latest context --limit 3
+npx @caesarlo/sdlc-harness@latest feature show F-001 --with-refs
+npx @caesarlo/sdlc-harness@latest docs show "docs/product/requirements.md#FR-1"
+npx @caesarlo/sdlc-harness@latest verify F-001
+npx @caesarlo/sdlc-harness@latest session close
 ```
 
 Use `context` to select work. It audits state without writing the validation snapshot. Expand references when the output is truncated. The budget estimates size from UTF-8 bytes. Measure actual input with the tokenizer for your model.

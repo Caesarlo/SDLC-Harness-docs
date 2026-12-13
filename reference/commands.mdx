@@ -8,17 +8,17 @@ icon: "terminal"
   This page describes the legacy workflow. For the 0.4.0 verification policy, see [Pilot focused verification](/guides/progressive-verification) for compact context, fast sessions and milestone acceptance.
 </Note>
 
-Run every command from the target repository root. This page omits the repeated `npx @caesarlo/sdlc-harness` prefix. Add it when the CLI is not installed.
+Run every command from the target repository root. This page omits the repeated `npx @caesarlo/sdlc-harness@latest` prefix. Add it when the CLI is not installed.
 
 ```bash
-npx @caesarlo/sdlc-harness --help
+npx @caesarlo/sdlc-harness@latest --help
 ```
 
 Every subcommand also accepts `-h`/`--help` — anywhere among its arguments, not just first — and prints that command's own usage instead of running it.
 
 ```bash
-npx @caesarlo/sdlc-harness feature --help
-npx @caesarlo/sdlc-harness milestone archive -h
+npx @caesarlo/sdlc-harness@latest feature --help
+npx @caesarlo/sdlc-harness@latest milestone archive -h
 ```
 
 <CardGroup cols={2}>

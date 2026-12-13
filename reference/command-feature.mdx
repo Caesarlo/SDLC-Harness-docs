@@ -11,7 +11,7 @@ The `feature` subcommands change feature status. Every `<feature-id>` is the str
 Claim a ready feature and move it to `in_progress`.
 
 ```bash
-npx @caesarlo/sdlc-harness feature start <feature-id> \
+npx @caesarlo/sdlc-harness@latest feature start <feature-id> \
   [--owner <name>] [--actor <id>] [--ttl <minutes>]
 ```
 
@@ -27,7 +27,7 @@ npx @caesarlo/sdlc-harness feature start <feature-id> \
 Set a feature to `passing` after it passes the completion gate.
 
 ```bash
-npx @caesarlo/sdlc-harness feature complete <feature-id> [--owner <name>]
+npx @caesarlo/sdlc-harness@latest feature complete <feature-id> [--owner <name>]
 ```
 
 | Argument | Type | Required | Default | Description |
@@ -42,7 +42,7 @@ The feature must be `in_progress`, its claim must be active, all dependencies mu
 Record a blocking reason, release the claim, and set the feature to `blocked`.
 
 ```bash
-npx @caesarlo/sdlc-harness feature block <feature-id> \
+npx @caesarlo/sdlc-harness@latest feature block <feature-id> \
   --reason <text> [--owner <name>]
 ```
 
@@ -57,7 +57,7 @@ npx @caesarlo/sdlc-harness feature block <feature-id> \
 Clear the blocker and return a `blocked` feature to `not_started`.
 
 ```bash
-npx @caesarlo/sdlc-harness feature reopen <feature-id> [--actor <id>]
+npx @caesarlo/sdlc-harness@latest feature reopen <feature-id> [--actor <id>]
 ```
 
 | Argument | Type | Required | Default | Description |

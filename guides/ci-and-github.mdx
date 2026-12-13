@@ -25,7 +25,7 @@ For `passing_is_monotonic` to detect a state regression in a fresh checkout, CI 
 ```
 
 ```bash
-HARNESS_BASE_REF=origin/main npx @caesarlo/sdlc-harness validate
+HARNESS_BASE_REF=origin/main npx @caesarlo/sdlc-harness@latest validate
 ```
 
 [See the `validate` command →](/reference/command-repository#validate)
@@ -35,7 +35,7 @@ GitHub Actions also recognizes `GITHUB_BASE_REF`. Without a Git baseline, the to
 ## Repository governance check
 
 ```bash
-npx @caesarlo/sdlc-harness provider github check
+npx @caesarlo/sdlc-harness@latest provider github check
 ```
 
 [See the `provider github check` options →](/reference/command-github#check)
@@ -43,7 +43,7 @@ npx @caesarlo/sdlc-harness provider github check
 This command checks the GitHub configuration for the target branch. It infers `owner` and `repo` from `origin` by default, or you can provide them explicitly:
 
 ```bash
-npx @caesarlo/sdlc-harness provider github check \
+npx @caesarlo/sdlc-harness@latest provider github check \
   --owner acme --repo checkout --branch main
 ```
 
@@ -54,7 +54,7 @@ npx @caesarlo/sdlc-harness provider github check \
 ## Import CI evidence
 
 ```bash
-npx @caesarlo/sdlc-harness evidence import M1-AUTH-001 --ci-run 123456
+npx @caesarlo/sdlc-harness@latest evidence import M1-AUTH-001 --ci-run 123456
 ```
 
 [See the `evidence import` options →](/reference/command-evidence#import)
@@ -64,7 +64,7 @@ Before importing, the tool uses `gh api` to confirm that the run completed succe
 ## Cross-machine claims
 
 ```bash
-npx @caesarlo/sdlc-harness claim M1-AUTH-001 --owner alice --push
+npx @caesarlo/sdlc-harness@latest claim M1-AUTH-001 --owner alice --push
 ```
 
 [See the `claim --push` options →](/reference/command-claim#push)

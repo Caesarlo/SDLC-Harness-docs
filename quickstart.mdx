@@ -10,7 +10,7 @@ icon: "rocket"
 - Run commands from the root of the target project repository.
 - To run GitHub governance checks or import CI evidence, install the GitHub CLI `gh` and sign in.
 
-This guide uses the full command form, `npx @caesarlo/sdlc-harness`, which requires no prior installation. If you installed the package globally, you can use `sdlc-harness` instead.
+This guide uses the full command form, `npx @caesarlo/sdlc-harness@latest`, which requires no prior installation. If you installed the package globally, you can use `sdlc-harness` instead.
 
 ## 1. Add SDLC Harness to the repository
 
@@ -18,7 +18,7 @@ This guide uses the full command form, `npx @caesarlo/sdlc-harness`, which requi
   <Tab title="Existing repository">
     ```bash
     cd your-project
-    npx @caesarlo/sdlc-harness adopt
+    npx @caesarlo/sdlc-harness@latest adopt
     ```
 
     [Read the `adopt` command reference →](/reference/command-repository#adopt)
@@ -29,7 +29,7 @@ This guide uses the full command form, `npx @caesarlo/sdlc-harness`, which requi
     ```bash
     mkdir your-project
     cd your-project
-    npx @caesarlo/sdlc-harness init
+    npx @caesarlo/sdlc-harness@latest init
     ```
 
     [Read the `init` options →](/reference/command-repository#init)
@@ -51,8 +51,8 @@ Configure this once per clone. The pre-commit hook then runs `validate`.
 ## 3. Establish a baseline
 
 ```bash
-npx @caesarlo/sdlc-harness validate
-npx @caesarlo/sdlc-harness status
+npx @caesarlo/sdlc-harness@latest validate
+npx @caesarlo/sdlc-harness@latest status
 ```
 
 Command details: [Audit the repository](/reference/command-repository#validate) · [Read status JSON](/reference/command-repository#status)
@@ -77,14 +77,14 @@ For repositories that already have `AGENTS.md`, see [Agent onboarding](/getting-
     Prefer a feature from `readyFeatures` in the `status` output. To create one interactively:
 
     ```bash
-    npx @caesarlo/sdlc-harness new-feature
+    npx @caesarlo/sdlc-harness@latest new-feature
     ```
 
     [Read the `new-feature` options →](/reference/command-planning#new-feature)
   </Step>
   <Step title="Start the feature">
     ```bash
-    npx @caesarlo/sdlc-harness feature start <feature-id>
+    npx @caesarlo/sdlc-harness@latest feature start <feature-id>
     ```
 
     [Read the `feature start` options →](/reference/command-feature#start)
@@ -93,7 +93,7 @@ For repositories that already have `AGENTS.md`, see [Agent onboarding](/getting-
   </Step>
   <Step title="Implement and run verification">
     ```bash
-    npx @caesarlo/sdlc-harness verify <feature-id>
+    npx @caesarlo/sdlc-harness@latest verify <feature-id>
     ```
 
     [Read the `verify` options →](/reference/command-evidence#verify)
@@ -102,7 +102,7 @@ For repositories that already have `AGENTS.md`, see [Agent onboarding](/getting-
   </Step>
   <Step title="Record an independent review">
     ```bash
-    npx @caesarlo/sdlc-harness review record <feature-id> \
+    npx @caesarlo/sdlc-harness@latest review record <feature-id> \
       --reviewer reviewer-id \
       --summary "Behavior, tests, and boundary checks passed"
     ```
@@ -113,9 +113,9 @@ For repositories that already have `AGENTS.md`, see [Agent onboarding](/getting-
   </Step>
   <Step title="Complete the feature and validate the repository">
     ```bash
-    npx @caesarlo/sdlc-harness feature complete <feature-id>
-    npx @caesarlo/sdlc-harness validate
-    npx @caesarlo/sdlc-harness session close
+    npx @caesarlo/sdlc-harness@latest feature complete <feature-id>
+    npx @caesarlo/sdlc-harness@latest validate
+    npx @caesarlo/sdlc-harness@latest session close
     ```
 
     Command details: [Complete a feature](/reference/command-feature#complete) · [Audit the repository](/reference/command-repository#validate) · [Close a session](/reference/command-environment#session-close)

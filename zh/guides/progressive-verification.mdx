@@ -5,7 +5,7 @@ icon: "stopwatch"
 ---
 
 <Note>
-  此流程要求 SDLC Harness 0.4.0。运行前用 `npx @caesarlo/sdlc-harness@0.4.0 context --help` 检查 CLI 版本。
+  此流程需要 SDLC Harness 0.4.0 或更高版本。交互命令使用 npm 的 latest 标签，CI 和钩子建议固定已验证的版本。运行前用 `npx @caesarlo/sdlc-harness@latest context --help` 检查 CLI 版本。
 </Note>
 
 [完整架构与流程图](/zh/concepts/architecture)
@@ -15,9 +15,9 @@ icon: "stopwatch"
 选择同时声明了定向自动测试和独立全量检查的功能。核对定向测试是否覆盖验收行为，确认 `commands.verify` 保存了项目级命令，并保留手工检查。`verify` 会写入证据，建议在隔离副本里计时。团队模式下先在副本中取得有效的 claim。
 
 ```bash
-npx @caesarlo/sdlc-harness@0.4.0 doctor
-npx @caesarlo/sdlc-harness@0.4.0 upgrade --dry-run --features F-001
-npx @caesarlo/sdlc-harness@0.4.0 verify F-001 --plan
+npx @caesarlo/sdlc-harness@latest doctor
+npx @caesarlo/sdlc-harness@latest upgrade --dry-run --features F-001
+npx @caesarlo/sdlc-harness@latest verify F-001 --plan
 ```
 
 检查建议迁移的 ID 和文件。命令文字相同只能说明它是候选项，具体覆盖范围还需要你核对。检查自定义指令里是否要求每次重装依赖、启动时全量构建或完整读取历史。应用前保存原始配置和状态。
@@ -25,9 +25,9 @@ npx @caesarlo/sdlc-harness@0.4.0 verify F-001 --plan
 ## 明确迁移范围
 
 ```bash
-npx @caesarlo/sdlc-harness@0.4.0 upgrade --apply --features F-001
-npx @caesarlo/sdlc-harness@0.4.0 validate
-npx @caesarlo/sdlc-harness@0.4.0 verify F-001 --plan
+npx @caesarlo/sdlc-harness@latest upgrade --apply --features F-001
+npx @caesarlo/sdlc-harness@latest validate
+npx @caesarlo/sdlc-harness@latest verify F-001 --plan
 ```
 
 **会话默认策略和里程碑验收要求对整个仓库生效。** 只有所选功能中完全匹配的自动命令会加上 `full` 标记。缺少其他局部自动检查时，CLI 会拒绝迁移该功能。单独核对复合命令。完成功能前，确保本地执行器、Git 钩子和 CI 都能识别新版证据。
@@ -42,11 +42,11 @@ npx @caesarlo/sdlc-harness@0.4.0 verify F-001 --plan
 ## 恢复工作与验证
 
 ```bash
-npx @caesarlo/sdlc-harness@0.4.0 context --limit 3
-npx @caesarlo/sdlc-harness@0.4.0 feature show F-001 --with-refs
-npx @caesarlo/sdlc-harness@0.4.0 docs show "docs/product/requirements.md#FR-1"
-npx @caesarlo/sdlc-harness@0.4.0 verify F-001
-npx @caesarlo/sdlc-harness@0.4.0 session close
+npx @caesarlo/sdlc-harness@latest context --limit 3
+npx @caesarlo/sdlc-harness@latest feature show F-001 --with-refs
+npx @caesarlo/sdlc-harness@latest docs show "docs/product/requirements.md#FR-1"
+npx @caesarlo/sdlc-harness@latest verify F-001
+npx @caesarlo/sdlc-harness@latest session close
 ```
 
 用 `context` 选择任务。它以只读方式审核状态，不更新审核快照。遇到截断时，按需展开引用。输出预算按 UTF-8 字节估算，实际输入请用模型对应的分词器计算。

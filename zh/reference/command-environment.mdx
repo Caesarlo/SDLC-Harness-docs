@@ -13,7 +13,7 @@ icon: "laptop-code"
 列出 `harness.config.json.commands` 中已配置的环境命令。
 
 ```bash
-npx @caesarlo/sdlc-harness env
+npx @caesarlo/sdlc-harness@latest env
 ```
 
 该命令没有参数，也不会执行列出的命令。
@@ -23,7 +23,7 @@ npx @caesarlo/sdlc-harness env
 依次运行已配置的环境检查。
 
 ```bash
-npx @caesarlo/sdlc-harness env check
+npx @caesarlo/sdlc-harness@latest env check
 ```
 
 该命令没有参数。执行顺序固定为 `bootstrap`、`verify`、`e2e`、`health`，只运行存在的配置项，并在第一次失败后停止。全部通过或没有配置项时返回 `0`；任一命令失败时返回非零。
@@ -35,7 +35,7 @@ npx @caesarlo/sdlc-harness env check
 汇总会话结束时的仓库健康状态。
 
 ```bash
-npx @caesarlo/sdlc-harness session close
+npx @caesarlo/sdlc-harness@latest session close
 ```
 
 该命令没有参数。它运行 `validate` 和环境检查，然后汇总 Git 工作区、当前 commit、功能计数和下一步。任何组成检查失败时返回非零。
